@@ -23,6 +23,6 @@ RUN python -m scripts.build_relay_index --download-model \
     && install -d -o 10001 -g 10001 /home/relay
 
 ENV HOME=/home/relay HF_HUB_OFFLINE=1 RELAY_WARM_RETRIEVAL=true
-USER 10001:10001
+USER 10001:1000
 EXPOSE 8000
 CMD ["sh", "-c", "exec python -m uvicorn src.relay.api:app --host 0.0.0.0 --port \"${PORT:-8000}\""]
