@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "from_snapshot": {
+      "title": "From Snapshot",
+      "type": "string"
+    },
+    "to_snapshot": {
+      "title": "To Snapshot",
+      "type": "string"
+    },
+    "actor": {
+      "enum": [
+        "customer",
+        "support_engineer",
+        "worker",
+        "scenario_operator"
+      ],
+      "title": "Actor",
+      "type": "string"
+    },
+    "event": {
+      "enum": [
+        "customer_confirms_update",
+        "approve_retry",
+        "execute_retry",
+        "recover_worker",
+        "repeat_execution_request"
+      ],
+      "title": "Event",
+      "type": "string"
+    },
+    "workspace_id": {
+      "title": "Workspace Id",
+      "type": "string"
+    },
+    "delivery_id": {
+      "title": "Delivery Id",
+      "type": "string"
+    },
+    "invariant_event_id": {
+      "title": "Invariant Event Id",
+      "type": "string"
+    },
+    "invariant_delivery_id": {
+      "title": "Invariant Delivery Id",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "from_snapshot",
+    "to_snapshot",
+    "actor",
+    "event",
+    "workspace_id",
+    "delivery_id",
+    "invariant_event_id",
+    "invariant_delivery_id",
+    "description"
+  ],
+  "title": "Transition",
+  "type": "object"
+}

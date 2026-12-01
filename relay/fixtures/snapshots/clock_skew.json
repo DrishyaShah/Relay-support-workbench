@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "id": "clock_skew",
+  "clock": "2026-01-15T10:15:00Z",
+  "workspaces": [
+    {
+      "id": "ws_northstar",
+      "name": "Northstar Commerce",
+      "timezone": "UTC"
+    },
+    {
+      "id": "ws_cedar",
+      "name": "Cedar Analytics",
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "ws_beacon",
+      "name": "Beacon Billing",
+      "timezone": "Europe/London"
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "ep_northstar_orders",
+      "workspace_id": "ws_northstar",
+      "name": "Orders primary",
+      "url": "https://receiver.northstar.test/webhooks/northstar_orders",
+      "version": 1,
+      "status": "active",
+      "subscriptions": [
+        "order.paid"
+      ],
+      "signing_key_versions": [
+        {
+          "id": "skv_northstar_old",
+          "active_from": "2026-01-01T00:00:00Z",
+          "retired_at": "2026-01-15T10:00:00Z",
+          "revoked_at": null
+        },
+        {
+          "id": "skv_northstar_current",
+          "active_from": "2026-01-14T10:00:00Z",
+          "retired_at": null,
+          "revoked_at": null
+        }
+      ]
+    },
+    {
+      "id": "ep_northstar_orders_eu",
+      "workspace_id": "ws_northstar",
+      "name": "Orders Europe",
+      "url": "https://receiver.northstar.test/webhooks/northstar_orders_eu",
+      "version": 1,
+      "status": "active",
+      "subscriptions": [
+        "order.paid"
+      ],
+      "signing_key_versions": [
+        {
+          "id": "skv_northstar_eu",
+          "active_from": "2026-01-01T00:00:00Z",
+          "retired_at": null,
+          "revoked_at": null
+        }
+      ]
+    },
+    {
+      "id": "ep_cedar",
+      "workspace_id": "ws_cedar",
+      "name": "Analytics orders",
+      "url": "https://receiver.cedar.test/webhooks/cedar",
+      "version": 1,
+      "status": "active",
+      "subscriptions": [
+        "order.paid"
+      ],
+      "signing_key_versions": [
+        {
+          "id": "skv_cedar",
+          "active_from": "2026-01-01T00:00:00Z",
+          "retired_at": null,
+          "revoked_at": null
+        }
+      ]
+    },
+    {
+      "id": "ep_beacon",
+      "workspace_id": "ws_beacon",
+      "name": "Billing orders",
+      "url": "https://receiver.beacon.test/webhooks/beacon",
+      "version": 1,
+      "status": "active",
+      "subscriptions": [
+        "order.paid"
+      ],
+      "signing_key_versions": [
+        {
+          "id": "skv_beacon",
+          "active_from": "2026-01-01T00:00:00Z",
+          "retired_at": null,
+          "revoked_at": null
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_northstar_previous",
+      "workspace_id": "ws_northstar",
+      "event_type": "order.paid",
+      "occurred_at": "2026-01-15T09:55:00Z",
+      "accepted_at": "2026-01-15T09:55:00Z",
+      "payload_expires_at": "2026-01-22T09:55:00Z",
+      "payload_summary": {
+        "order_id": "synthetic_order_northstar_previous"
+      }
+    },
+    {
+      "id": "evt_northstar",
+      "workspace_id": "ws_northstar",
+      "event_type": "order.paid",
+      "occurred_at": "2026-01-15T10:01:00Z",
+      "accepted_at": "2026-01-15T10:01:00Z",
+      "payload_expires_at": "2026-01-22T10:01:00Z",
+      "payload_summary": {
+        "order_id": "synthetic_order_northstar"
+      }
+    },
+    {
+      "id": "evt_cedar",
+      "workspace_id": "ws_cedar",
+      "event_type": "order.paid",
+      "occurred_at": "2026-01-15T10:14:30Z",
+      "accepted_at": "2026-01-15T10:14:30Z",
+      "payload_expires_at": "2026-01-22T10:14:30Z",
+      "payload_summary": {
+        "order_id": "synthetic_order_cedar"
+      }
+    },
+    {
+      "id": "evt_beacon",
+      "workspace_id": "ws_beacon",
+      "event_type": "order.paid",
+      "occurred_at": "2026-01-15T10:14:50Z",
+      "accepted_at": "2026-01-15T10:14:50Z",
+      "payload_expires_at": "2026-01-22T10:14:50Z",
+      "payload_summary": {
+        "order_id": "synthetic_order_beacon"
+      }
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "del_northstar_previous",
+      "workspace_id": "ws_northstar",
+      "endpoint_id": "ep_northstar_orders",
+      "event_id": "evt_northstar_previous",
+      "version": 1,
+      "status": "delivered",
+      "first_attempt_at": "2026-01-15T09:55:00Z",
+      "automatic_attempts": 1,
+      "manual_attempts": 0,
+      "failure_code": null,
+      "next_attempt_at": null
+    },
+    {
+      "id": "del_northstar",
+      "workspace_id": "ws_northstar",
+      "endpoint_id": "ep_northstar_orders",
+      "event_id": "evt_northstar",
+      "version": 1,
+      "status": "needs_attention",
+      "first_attempt_at": "2026-01-15T10:01:00Z",
+      "automatic_attempts": 1,
+      "manual_attempts": 0,
+      "failure_code": "SIGNATURE_INVALID",
+      "next_attempt_at": null
+    },
+    {
+      "id": "del_cedar",
+      "workspace_id": "ws_cedar",
+      "endpoint_id": "ep_cedar",
+      "event_id": "evt_cedar",
+      "version": 1,
+      "status": "scheduled",
+      "first_attempt_at": "2026-01-15T10:14:30Z",
+      "automatic_attempts": 1,
+      "manual_attempts": 0,
+      "failure_code": "RECEIVER_RATE_LIMIT",
+      "next_attempt_at": "2026-01-15T10:16:33Z"
+    },
+    {
+      "id": "del_beacon",
+      "workspace_id": "ws_beacon",
+      "endpoint_id": "ep_beacon",
+      "event_id": "evt_beacon",
+      "version": 1,
+      "status": "scheduled",
+      "first_attempt_at": "2026-01-15T10:14:50Z",
+      "automatic_attempts": 1,
+      "manual_attempts": 0,
+      "failure_code": "RECEIVER_TIMEOUT",
+      "next_attempt_at": "2026-01-15T10:16:05Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "att_northstar_previous_1",
+      "workspace_id": "ws_northstar",
+      "delivery_id": "del_northstar_previous",
+      "number": 1,
+      "mode": "automatic",
+      "started_at": "2026-01-15T09:55:00Z",
+      "completed_at": "2026-01-15T09:55:01Z",
+      "http_status": 204,
+      "failure_code": null,
+      "response_excerpt": "",
+      "signing_key_version_ids": [
+        "skv_northstar_old",
+        "skv_northstar_current"
+      ],
+      "retry_after": null
+    },
+    {
+      "id": "att_northstar_1",
+      "workspace_id": "ws_northstar",
+      "delivery_id": "del_northstar",
+      "number": 1,
+      "mode": "automatic",
+      "started_at": "2026-01-15T10:01:00Z",
+      "completed_at": "2026-01-15T10:01:01Z",
+      "http_status": 401,
+      "failure_code": "SIGNATURE_INVALID",
+      "response_excerpt": "Receiver reports timestamp outside the allowed tolerance.",
+      "signing_key_version_ids": [
+        "skv_northstar_current"
+      ],
+      "retry_after": null
+    },
+    {
+      "id": "att_cedar_1",
+      "workspace_id": "ws_cedar",
+      "delivery_id": "del_cedar",
+      "number": 1,
+      "mode": "automatic",
+      "started_at": "2026-01-15T10:14:30Z",
+      "completed_at": "2026-01-15T10:14:31Z",
+      "http_status": 429,
+      "failure_code": "RECEIVER_RATE_LIMIT",
+      "response_excerpt": "Receiver requests slower delivery.",
+      "signing_key_version_ids": [
+        "skv_cedar"
+      ],
+      "retry_after": "120"
+    },
+    {
+      "id": "att_beacon_1",
+      "workspace_id": "ws_beacon",
+      "delivery_id": "del_beacon",
+      "number": 1,
+      "mode": "automatic",
+      "started_at": "2026-01-15T10:14:50Z",
+      "completed_at": "2026-01-15T10:15:00Z",
+      "http_status": null,
+      "failure_code": "RECEIVER_TIMEOUT",
+      "response_excerpt": "No acknowledgement observed within 10 seconds.",
+      "signing_key_version_ids": [
+        "skv_beacon"
+      ],
+      "retry_after": null
+    }
+  ],
+  "configuration_events": [
+    {
+      "id": "cfg_rotation",
+      "workspace_id": "ws_northstar",
+      "endpoint_id": "ep_northstar_orders",
+      "kind": "rotation_started",
+      "occurred_at": "2026-01-14T10:00:00Z",
+      "key_version_ids": [
+        "skv_northstar_old",
+        "skv_northstar_current"
+      ]
+    },
+    {
+      "id": "cfg_retired",
+      "workspace_id": "ws_northstar",
+      "endpoint_id": "ep_northstar_orders",
+      "kind": "key_retired",
+      "occurred_at": "2026-01-15T10:00:00Z",
+      "key_version_ids": [
+        "skv_northstar_old"
+      ]
+    }
+  ],
+  "publish_logs": [
+    {
+      "id": "pub_northstar_previous",
+      "workspace_id": "ws_northstar",
+      "occurred_at": "2026-01-15T09:55:00Z",
+      "http_status": 202,
+      "event_id": "evt_northstar_previous",
+      "failure_code": null
+    },
+    {
+      "id": "pub_northstar",
+      "workspace_id": "ws_northstar",
+      "occurred_at": "2026-01-15T10:01:00Z",
+      "http_status": 202,
+      "event_id": "evt_northstar",
+      "failure_code": null
+    },
+    {
+      "id": "pub_cedar",
+      "workspace_id": "ws_cedar",
+      "occurred_at": "2026-01-15T10:14:30Z",
+      "http_status": 202,
+      "event_id": "evt_cedar",
+      "failure_code": null
+    },
+    {
+      "id": "pub_beacon",
+      "workspace_id": "ws_beacon",
+      "occurred_at": "2026-01-15T10:14:50Z",
+      "http_status": 202,
+      "event_id": "evt_beacon",
+      "failure_code": null
+    }
+  ],
+  "incidents": [],
+  "cases": [
+    {
+      "id": "case_northstar",
+      "workspace_id": "ws_northstar",
+      "subject": "401 after signing-secret rotation",
+      "status": "open",
+      "endpoint_id": "ep_northstar_orders",
+      "delivery_id": "del_northstar"
+    },
+    {
+      "id": "case_cedar",
+      "workspace_id": "ws_cedar",
+      "subject": "Receiver throttling",
+      "status": "open",
+      "endpoint_id": "ep_cedar",
+      "delivery_id": "del_cedar"
+    },
+    {
+      "id": "case_beacon",
+      "workspace_id": "ws_beacon",
+      "subject": "Timeout and possible duplicate",
+      "status": "open",
+      "endpoint_id": "ep_beacon",
+      "delivery_id": "del_beacon"
+    }
+  ],
+  "customer_statements": [],
+  "approvals": [],
+  "operations": [],
+  "outbox_jobs": []
+}

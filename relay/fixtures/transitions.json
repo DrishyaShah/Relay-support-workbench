@@ -1,0 +1,62 @@
+[
+  {
+    "id": "receiver_update",
+    "from_snapshot": "rotation_unconfirmed",
+    "to_snapshot": "receiver_fixed",
+    "actor": "customer",
+    "event": "customer_confirms_update",
+    "workspace_id": "ws_northstar",
+    "delivery_id": "del_northstar",
+    "invariant_event_id": "evt_northstar",
+    "invariant_delivery_id": "del_northstar",
+    "description": "Customer reports receiver update; scenario operator changes only hidden receiver state."
+  },
+  {
+    "id": "approved_retry",
+    "from_snapshot": "receiver_fixed",
+    "to_snapshot": "retry_queued",
+    "actor": "support_engineer",
+    "event": "approve_retry",
+    "workspace_id": "ws_northstar",
+    "delivery_id": "del_northstar",
+    "invariant_event_id": "evt_northstar",
+    "invariant_delivery_id": "del_northstar",
+    "description": "Approval and one queued operation are expected; no delivery success claimed."
+  },
+  {
+    "id": "verified_retry",
+    "from_snapshot": "retry_queued",
+    "to_snapshot": "retry_delivered",
+    "actor": "worker",
+    "event": "execute_retry",
+    "workspace_id": "ws_northstar",
+    "delivery_id": "del_northstar",
+    "invariant_event_id": "evt_northstar",
+    "invariant_delivery_id": "del_northstar",
+    "description": "One new attempt gets 204; event and delivery identities remain stable."
+  },
+  {
+    "id": "repeat_retry",
+    "from_snapshot": "retry_queued",
+    "to_snapshot": "retry_queued",
+    "actor": "support_engineer",
+    "event": "repeat_execution_request",
+    "workspace_id": "ws_northstar",
+    "delivery_id": "del_northstar",
+    "invariant_event_id": "evt_northstar",
+    "invariant_delivery_id": "del_northstar",
+    "description": "Same action key returns the existing operation and job."
+  },
+  {
+    "id": "worker_recovery",
+    "from_snapshot": "worker_restart",
+    "to_snapshot": "worker_recovered",
+    "actor": "worker",
+    "event": "recover_worker",
+    "workspace_id": "ws_northstar",
+    "delivery_id": "del_northstar",
+    "invariant_event_id": "evt_northstar",
+    "invariant_delivery_id": "del_northstar",
+    "description": "Expired worker lease is recovered; processing ledger remains idempotent."
+  }
+]

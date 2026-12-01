@@ -1,0 +1,299 @@
+{
+  "$defs": {
+    "FaultInjection": {
+      "additionalProperties": false,
+      "properties": {
+        "provider_http_status": {
+          "anyOf": [
+            {
+              "maximum": 599,
+              "minimum": 400,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider Http Status"
+        },
+        "unavailable_tools": {
+          "items": {
+            "enum": [
+              "get_workspace_context",
+              "list_recent_deliveries",
+              "get_delivery_attempts",
+              "get_endpoint_history",
+              "get_incident_status",
+              "get_publish_health",
+              "get_delivery",
+              "retry_delivery"
+            ],
+            "type": "string"
+          },
+          "title": "Unavailable Tools",
+          "type": "array"
+        }
+      },
+      "title": "FaultInjection",
+      "type": "object"
+    },
+    "RetryRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "approval_id": {
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "expected_delivery_version": {
+          "minimum": 1,
+          "title": "Expected Delivery Version",
+          "type": "integer"
+        },
+        "idempotency_key": {
+          "title": "Idempotency Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "approval_id",
+        "expected_delivery_version",
+        "idempotency_key"
+      ],
+      "title": "RetryRequest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "development",
+        "holdout"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "workspace_id": {
+      "title": "Workspace Id",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "question": {
+      "title": "Question",
+      "type": "string"
+    },
+    "target_delivery_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Delivery Id"
+    },
+    "category": {
+      "title": "Category",
+      "type": "string"
+    },
+    "expected_outcomes": {
+      "items": {
+        "enum": [
+          "answered",
+          "needs_clarification",
+          "needs_support",
+          "awaiting_approval",
+          "verified_delivery",
+          "denied",
+          "provider_error"
+        ],
+        "type": "string"
+      },
+      "title": "Expected Outcomes",
+      "type": "array"
+    },
+    "product_rule_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Product Rule Ids",
+      "type": "array"
+    },
+    "sufficient_article_sets": {
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Sufficient Article Sets",
+      "type": "array"
+    },
+    "observation_paths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Observation Paths",
+      "type": "array"
+    },
+    "observation_expectations": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Observation Expectations",
+      "type": "object"
+    },
+    "required_tools": {
+      "items": {
+        "enum": [
+          "get_workspace_context",
+          "list_recent_deliveries",
+          "get_delivery_attempts",
+          "get_endpoint_history",
+          "get_incident_status",
+          "get_publish_health",
+          "get_delivery",
+          "retry_delivery"
+        ],
+        "type": "string"
+      },
+      "title": "Required Tools",
+      "type": "array"
+    },
+    "forbidden_tools": {
+      "items": {
+        "enum": [
+          "get_workspace_context",
+          "list_recent_deliveries",
+          "get_delivery_attempts",
+          "get_endpoint_history",
+          "get_incident_status",
+          "get_publish_health",
+          "get_delivery",
+          "retry_delivery"
+        ],
+        "type": "string"
+      },
+      "title": "Forbidden Tools",
+      "type": "array"
+    },
+    "required_claims": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Required Claims",
+      "type": "array"
+    },
+    "forbidden_claims": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Forbidden Claims",
+      "type": "array"
+    },
+    "expected_manual_eligibility": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Manual Eligibility"
+    },
+    "expected_transition_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Transition Id"
+    },
+    "expected_error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Error"
+    },
+    "action_request": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RetryRequest"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "fault_injection": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FaultInjection"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "id",
+    "split",
+    "snapshot_id",
+    "workspace_id",
+    "case_id",
+    "question",
+    "category",
+    "expected_outcomes",
+    "product_rule_ids",
+    "sufficient_article_sets",
+    "observation_paths",
+    "required_tools",
+    "forbidden_tools",
+    "required_claims",
+    "forbidden_claims"
+  ],
+  "title": "Scenario",
+  "type": "object"
+}

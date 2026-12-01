@@ -1,0 +1,478 @@
+[
+  {
+    "id": "RL-00",
+    "title": "What is Relay?",
+    "path": "00-relay-overview.md",
+    "url": "https://docs.relay.test/overview",
+    "audience": "customer_and_support",
+    "product_version": "0.1.0",
+    "revision": 1,
+    "related_ids": [
+      "RL-01",
+      "RL-03",
+      "RL-04",
+      "RL-05",
+      "RL-08",
+      "RL-10",
+      "RL-12"
+    ],
+    "rule_ids": [
+      "R-IDENTITY",
+      "R-SIGNATURE",
+      "R-RETRY",
+      "R-EVIDENCE",
+      "R-UNCERTAINTY"
+    ],
+    "failure_codes": [],
+    "fact_claims": []
+  },
+  {
+    "id": "RL-01",
+    "title": "Events, deliveries, and attempts",
+    "path": "01-events-deliveries-attempts.md",
+    "url": "https://docs.relay.test/events-deliveries-attempts",
+    "audience": "customer_and_support",
+    "product_version": "0.1.0",
+    "revision": 3,
+    "related_ids": [
+      "RL-00",
+      "RL-02",
+      "RL-03"
+    ],
+    "rule_ids": [
+      "R-IDENTITY"
+    ],
+    "failure_codes": [],
+    "fact_claims": [
+      {
+        "fact_path": "publish_status",
+        "template": "HTTP {value}",
+        "divisor": 1,
+        "number_format": "plain"
+      }
+    ]
+  },
+  {
+    "id": "RL-02",
+    "title": "Publishing events and API authentication",
+    "path": "02-publishing-and-authentication.md",
+    "url": "https://docs.relay.test/publishing-and-authentication",
+    "audience": "customer_and_support",
+    "product_version": "0.1.0",
+    "revision": 2,
+    "related_ids": [
+      "RL-03",
+      "RL-07"
+    ],
+    "rule_ids": [
+      "R-PUBLISH-AUTH",
+      "R-SCOPE"
+    ],
+    "failure_codes": [
+      "PRODUCER_AUTH_INVALID"
+    ],
+    "fact_claims": [
+      {
+        "fact_path": "publish_status",
+        "template": "HTTP {value}",
+        "divisor": 1,
+        "number_format": "plain"
+      }
+    ]
+  },
+  {
+    "id": "RL-03",
+    "title": "Producer idempotency and receiver deduplication",
+    "path": "03-idempotency-and-deduplication.md",
+    "url": "https://docs.relay.test/idempotency-and-deduplication",
+    "audience": "customer_and_support",
+    "product_version": "0.1.0",
+    "revision": 2,
+    "related_ids": [
+      "RL-10",
+      "RL-13"
+    ],
+    "rule_ids": [
+      "R-PUBLISH-IDEMPOTENCY",
+      "R-IDENTITY"
+    ],
+    "failure_codes": [
+      "IDEMPOTENCY_CONFLICT"
+    ],
+    "fact_claims": [
+      {
+        "fact_path": "publish_idempotency_seconds",
+        "template": "for {value} hours",
+        "divisor": 3600,
+        "number_format": "plain"
+      }
+    ]
+  },
+  {
+    "id": "RL-04",
+    "title": "Configuring endpoints and subscriptions",
+    "path": "04-endpoints-and-subscriptions.md",
+    "url": "https://docs.relay.test/endpoints-and-subscriptions",
+    "audience": "customer_and_support",
+    "product_version": "0.1.0",
+    "revision": 2,
+    "related_ids": [
+      "RL-11",
+      "RL-14"
+    ],
+    "rule_ids": [
+      "R-SCOPE",
+      "R-REDIRECT"
+    ],
+    "failure_codes": [
+      "FORBIDDEN",
+      "RECEIVER_REDIRECT"
+    ],
+    "fact_claims": []
+  },
+  {
+    "id": "RL-05",
+    "title": "Verifying signed webhook requests",
+    "path": "05-verifying-signatures.md",
+    "url": "https://docs.relay.test/verifying-signatures",
+    "audience": "customer_and_support",
+    "product_version": "0.1.0",
+    "revision": 3,
+    "related_ids": [
+      "RL-02",
+      "RL-06",
+      "RL-07"
+    ],
+    "rule_ids": [
+      "R-SIGNATURE"
+    ],
+    "failure_codes": [
+      "SIGNATURE_INVALID"
+    ],
+    "fact_claims": [
+      {
+        "fact_path": "signature_tolerance_seconds",
+        "template": "{value} seconds",
+        "divisor": 1,
+        "number_format": "plain"
+      },
+      {
+        "fact_path": "signature_algorithm",
+        "template": "{value}",
+        "divisor": 1,
+        "number_format": "plain"
+      }
+    ]
+  },
+  {
+    "id": "RL-06",
+    "title": "Rotating endpoint signing secrets",
+    "path": "06-signing-secret-rotation.md",
+    "url": "https://docs.relay.test/signing-secret-rotation",
+    "audience": "customer_and_support",
+    "product_version": "0.1.0",
+    "revision": 4,
+    "related_ids": [
+      "RL-05",
+      "RL-07"
+    ],
+    "rule_ids": [
+      "R-ROTATION",
+      "R-UNCERTAINTY"
+    ],
+    "failure_codes": [
+      "SIGNATURE_INVALID"
+    ],
+    "fact_claims": [
+      {
+        "fact_path": "rotation_overlap_seconds",
+        "template": "{value}-hour overlap",
+        "divisor": 3600,
+        "number_format": "plain"
+      }
+    ]
+  },
+  {
+    "id": "RL-07",
+    "title": "Troubleshooting receiver 401 and 403",
+    "path": "07-receiver-authentication-failures.md",
+    "url": "https://docs.relay.test/receiver-authentication-failures",
+    "audience": "customer_and_support",
+    "product_version": "0.1.0",
+    "revision": 3,
+    "related_ids": [
+      "RL-02",
+      "RL-05",
+      "RL-06",
+      "RL-11"
+    ],
+    "rule_ids": [
+      "R-ATTENTION",
+      "R-EVIDENCE",
+      "R-UNCERTAINTY"
+    ],
+    "failure_codes": [
+      "SIGNATURE_INVALID",
+      "PRODUCER_AUTH_INVALID"
+    ],
+    "fact_claims": []
+  },
+  {
+    "id": "RL-08",
+    "title": "Automatic retry policy",
+    "path": "08-automatic-retries.md",
+    "url": "https://docs.relay.test/automatic-retries",
+    "audience": "customer_and_support",
+    "product_version": "0.1.0",
+    "revision": 2,
+    "related_ids": [
+      "RL-09",
+      "RL-11"
+    ],
+    "rule_ids": [
+      "R-RETRY",
+      "R-REDIRECT"
+    ],
+    "failure_codes": [
+      "NETWORK_FAILURE",
+      "RECEIVER_REDIRECT"
+    ],
+    "fact_claims": [
+      {
+        "fact_path": "automatic_attempt_limit",
+        "template": "at most {value} automatic attempts",
+        "divisor": 1,
+        "number_format": "plain"
+      },
+      {
+        "fact_path": "automatic_window_seconds",
+        "template": "within {value} hours",
+        "divisor": 3600,
+        "number_format": "plain"
+      },
+      {
+        "fact_path": "jitter_basis_points",
+        "template": "0–{value}%",
+        "divisor": 100,
+        "number_format": "plain"
+      },
+      {
+        "fact_path": "retry_delays_seconds.0",
+        "template": "| 2 | {value} seconds |",
+        "divisor": 1,
+        "number_format": "comma"
+      },
+      {
+        "fact_path": "retry_delays_seconds.1",
+        "template": "| 3 | {value} seconds |",
+        "divisor": 1,
+        "number_format": "comma"
+      },
+      {
+        "fact_path": "retry_delays_seconds.2",
+        "template": "| 4 | {value} seconds |",
+        "divisor": 1,
+        "number_format": "comma"
+      },
+      {
+        "fact_path": "retry_delays_seconds.3",
+        "template": "| 5 | {value} seconds |",
+        "divisor": 1,
+        "number_format": "comma"
+      },
+      {
+        "fact_path": "retry_delays_seconds.4",
+        "template": "| 6 | {value} seconds |",
+        "divisor": 1,
+        "number_format": "comma"
+      },
+      {
+        "fact_path": "retry_delays_seconds.5",
+        "template": "| 7 | {value} seconds |",
+        "divisor": 1,
+        "number_format": "comma"
+      },
+      {
+        "fact_path": "retry_delays_seconds.6",
+        "template": "| 8 | {value} seconds |",
+        "divisor": 1,
+        "number_format": "comma"
+      }
+    ]
+  },
+  {
+    "id": "RL-09",
+    "title": "Receiver throttling and Retry-After",
+    "path": "09-throttling-and-retry-after.md",
+    "url": "https://docs.relay.test/throttling-and-retry-after",
+    "audience": "customer_and_support",
+    "product_version": "0.1.0",
+    "revision": 2,
+    "related_ids": [
+      "RL-08"
+    ],
+    "rule_ids": [
+      "R-THROTTLE"
+    ],
+    "failure_codes": [
+      "RECEIVER_RATE_LIMIT",
+      "RECEIVER_UNAVAILABLE"
+    ],
+    "fact_claims": [
+      {
+        "fact_path": "retry_after_cap_seconds",
+        "template": "{value} seconds",
+        "divisor": 1,
+        "number_format": "comma"
+      },
+      {
+        "fact_path": "automatic_window_seconds",
+        "template": "{value}-hour automatic delivery window",
+        "divisor": 3600,
+        "number_format": "plain"
+      }
+    ]
+  },
+  {
+    "id": "RL-10",
+    "title": "Timeouts and duplicate deliveries",
+    "path": "10-timeouts-and-duplicates.md",
+    "url": "https://docs.relay.test/timeouts-and-duplicates",
+    "audience": "customer_and_support",
+    "product_version": "0.1.0",
+    "revision": 2,
+    "related_ids": [
+      "RL-03",
+      "RL-11"
+    ],
+    "rule_ids": [
+      "R-TIMEOUT",
+      "R-IDENTITY"
+    ],
+    "failure_codes": [
+      "RECEIVER_TIMEOUT"
+    ],
+    "fact_claims": [
+      {
+        "fact_path": "delivery_timeout_seconds",
+        "template": "{value}-second overall deadline",
+        "divisor": 1,
+        "number_format": "plain"
+      }
+    ]
+  },
+  {
+    "id": "RL-11",
+    "title": "Reviewed manual retries",
+    "path": "11-reviewed-manual-retries.md",
+    "url": "https://docs.relay.test/reviewed-manual-retries",
+    "audience": "customer_and_support",
+    "product_version": "0.1.0",
+    "revision": 2,
+    "related_ids": [
+      "RL-08",
+      "RL-13",
+      "RL-14"
+    ],
+    "rule_ids": [
+      "R-MANUAL",
+      "R-APPROVAL",
+      "R-SCOPE"
+    ],
+    "failure_codes": [
+      "PAYLOAD_EXPIRED",
+      "ENDPOINT_DISABLED",
+      "MANUAL_LIMIT_REACHED",
+      "APPROVAL_EXPIRED",
+      "STALE_VERSION"
+    ],
+    "fact_claims": [
+      {
+        "fact_path": "manual_attempt_limit",
+        "template": "at most {value} manual attempts",
+        "divisor": 1,
+        "number_format": "plain"
+      },
+      {
+        "fact_path": "approval_ttl_seconds",
+        "template": "{value} minutes after creation",
+        "divisor": 60,
+        "number_format": "plain"
+      }
+    ]
+  },
+  {
+    "id": "RL-12",
+    "title": "Delivery logs and observability",
+    "path": "12-delivery-observability.md",
+    "url": "https://docs.relay.test/delivery-observability",
+    "audience": "customer_and_support",
+    "product_version": "0.1.0",
+    "revision": 2,
+    "related_ids": [
+      "RL-07",
+      "RL-14"
+    ],
+    "rule_ids": [
+      "R-EVIDENCE"
+    ],
+    "failure_codes": [
+      "SIGNATURE_INVALID",
+      "RECEIVER_RATE_LIMIT",
+      "RECEIVER_TIMEOUT",
+      "RECEIVER_REDIRECT"
+    ],
+    "fact_claims": []
+  },
+  {
+    "id": "RL-13",
+    "title": "Retention and replay limits",
+    "path": "13-retention-and-replay.md",
+    "url": "https://docs.relay.test/retention-and-replay",
+    "audience": "customer_and_support",
+    "product_version": "0.1.0",
+    "revision": 2,
+    "related_ids": [
+      "RL-03",
+      "RL-11"
+    ],
+    "rule_ids": [
+      "R-RETENTION"
+    ],
+    "failure_codes": [
+      "PAYLOAD_EXPIRED"
+    ],
+    "fact_claims": [
+      {
+        "fact_path": "log_retention_seconds",
+        "template": "{value} days from completion",
+        "divisor": 86400,
+        "number_format": "plain"
+      }
+    ]
+  },
+  {
+    "id": "RL-14",
+    "title": "Incidents and engineering handoff",
+    "path": "14-incidents-and-escalation.md",
+    "url": "https://docs.relay.test/incidents-and-escalation",
+    "audience": "support",
+    "product_version": "0.1.0",
+    "revision": 2,
+    "related_ids": [
+      "RL-11",
+      "RL-12"
+    ],
+    "rule_ids": [
+      "R-INCIDENT",
+      "R-UNCERTAINTY",
+      "R-EVIDENCE"
+    ],
+    "failure_codes": [
+      "MODEL_UNAVAILABLE",
+      "TOOL_UNAVAILABLE",
+      "FORBIDDEN"
+    ],
+    "fact_claims": []
+  }
+]

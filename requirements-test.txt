@@ -1,0 +1,15 @@
+# Offline Relay tests. The production model stack is unnecessary for these tests.
+-c requirements.lock.txt
+alembic
+fastapi
+httpx
+langchain-core
+langchain-text-splitters
+numpy
+psycopg2-binary
+pydantic
+pytest
+python-dotenv
+sqlalchemy
+standardwebhooks
+uvicorn

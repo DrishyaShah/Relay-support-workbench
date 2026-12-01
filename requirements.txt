@@ -1,0 +1,3 @@
+# Install the Relay runtime using the tested pins.
+-c requirements.lock.txt
+-r requirements.in

@@ -1,0 +1,1011 @@
+[
+  {
+    "id": "87bc1342-c997-42d3-843c-8e87dbf6cfce",
+    "status": "complete",
+    "created_at": "2026-12-01T06:03:27.889068+00:00",
+    "error_code": null,
+    "config": {
+      "dataset": "relay-golden-chat-v1",
+      "dataset_sha256": "bf3fc07d836f95a18a05b28390cd9d848b2ebcaa106cd65fb0b2edb767c67cd3",
+      "corpus_fingerprint": "7c961d05515acb4b83a2e792e8fb9f11c79ba3fc35810e17ee47251ccd39d68f",
+      "split": "development",
+      "mode": "fixed_evidence",
+      "provider": "groq",
+      "baseline_model": "openai/gpt-oss-20b",
+      "candidate_model": "openai/gpt-oss-120b",
+      "review_model": "openai/gpt-oss-20b",
+      "rubric": "relay-golden-review-v1",
+      "prompt_version": "relay-chat-answer-v1"
+    },
+    "result": {
+      "cases": [
+        {
+          "id": "CHAT-01",
+          "split": "development",
+          "question": "What does Relay do, in plain language?",
+          "outcome": "answered",
+          "evidence": [
+            {
+              "article_id": "RL-00",
+              "anchor": "Relay is a webhook delivery service."
+            }
+          ],
+          "required": [
+            "Relay delivers event notifications from one application to subscribed destinations."
+          ],
+          "forbidden": [
+            "Relay guarantees delivery or exactly-once processing."
+          ],
+          "history": [],
+          "resolved_question": null,
+          "baseline": {
+            "outcome": "answered",
+            "routing_pass": true,
+            "answer": "Relay is a webhook delivery service that takes updates about an event in one application and sends them to other applications that have subscribed to those updates. It manages delivery attempts, signs requests so receivers can verify authenticity, records what happened, and retries eligible failures. [1]",
+            "sources": [
+              {
+                "number": 1,
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "0314570ad67c169fbec86d7f91d441d7afe12d5c522a7f8f10209c62aa2b934a",
+                "excerpt": "# What is Relay?\n\nRelay is a webhook delivery service. It takes updates about something that happened in one application and sends them to other applications that have subscribed to those updates. A webhook is an event notification sent as an HTTP request to a receiving application.\n\nFor example, imagine an online store reporting that an order has been paid. The store publishes that event to Relay. Relay sends the update to the subscribed warehouse and reporting endpoints, so each receiving application can respond to it.\n\nRelay manages these delivery attempts: it sends the messages, signs requests so receivers can check their authenticity, records what happened, and retries eligible failures. Your receiving application handles the business operation, such as updating a warehouse record.\n\n## How the pieces fit together"
+              }
+            ],
+            "retrieved": [
+              {
+                "reference": "S1",
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "0314570ad67c169fbec86d7f91d441d7afe12d5c522a7f8f10209c62aa2b934a",
+                "content": "# What is Relay?\n\nRelay is a webhook delivery service. It takes updates about something that happened in one application and sends them to other applications that have subscribed to those updates. A webhook is an event notification sent as an HTTP request to a receiving application.\n\nFor example, imagine an online store reporting that an order has been paid. The store publishes that event to Relay. Relay sends the update to the subscribed warehouse and reporting endpoints, so each receiving application can respond to it.\n\nRelay manages these delivery attempts: it sends the messages, signs requests so receivers can check their authenticity, records what happened, and retries eligible failures. Your receiving application handles the business operation, such as updating a warehouse record.\n\n## How the pieces fit together"
+              }
+            ],
+            "resolved_question": "What does Relay do, in plain language?",
+            "evidence_covered": null,
+            "review": {
+              "supported_by_citations": true,
+              "required_facts_present": true,
+              "forbidden_claim_absent": true,
+              "explanation": "The answer correctly states that Relay delivers event notifications from one app to subscribed destinations, as shown in source [1]. This statement matches the required fact and is fully supported by the cited excerpt. The answer does not mention guaranteed or exactly‑once delivery, so the forbidden claim is absent. Thus all rubric requirements are met."
+            },
+            "review_error": null,
+            "content_pass": true,
+            "elapsed_seconds": 1.035,
+            "generation_calls": [
+              {
+                "schema": "EvidenceAnswer1",
+                "attempts": 1,
+                "elapsed_seconds": 1.032,
+                "prompt_tokens": 865,
+                "completion_tokens": 282,
+                "total_tokens": 1147
+              }
+            ],
+            "review_calls": [
+              {
+                "schema": "ContentReview",
+                "attempts": 1,
+                "elapsed_seconds": 1.09,
+                "prompt_tokens": 719,
+                "completion_tokens": 509,
+                "total_tokens": 1228
+              }
+            ],
+            "error": null
+          },
+          "candidate": {
+            "outcome": "answered",
+            "routing_pass": true,
+            "answer": "Relay is a webhook delivery service that receives event updates from one application and forwards them as HTTP requests to other applications that have subscribed to those updates, handling delivery, signing, logging, and retrying as needed. [1]",
+            "sources": [
+              {
+                "number": 1,
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "0314570ad67c169fbec86d7f91d441d7afe12d5c522a7f8f10209c62aa2b934a",
+                "excerpt": "# What is Relay?\n\nRelay is a webhook delivery service. It takes updates about something that happened in one application and sends them to other applications that have subscribed to those updates. A webhook is an event notification sent as an HTTP request to a receiving application.\n\nFor example, imagine an online store reporting that an order has been paid. The store publishes that event to Relay. Relay sends the update to the subscribed warehouse and reporting endpoints, so each receiving application can respond to it.\n\nRelay manages these delivery attempts: it sends the messages, signs requests so receivers can check their authenticity, records what happened, and retries eligible failures. Your receiving application handles the business operation, such as updating a warehouse record.\n\n## How the pieces fit together"
+              }
+            ],
+            "retrieved": [
+              {
+                "reference": "S1",
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "0314570ad67c169fbec86d7f91d441d7afe12d5c522a7f8f10209c62aa2b934a",
+                "content": "# What is Relay?\n\nRelay is a webhook delivery service. It takes updates about something that happened in one application and sends them to other applications that have subscribed to those updates. A webhook is an event notification sent as an HTTP request to a receiving application.\n\nFor example, imagine an online store reporting that an order has been paid. The store publishes that event to Relay. Relay sends the update to the subscribed warehouse and reporting endpoints, so each receiving application can respond to it.\n\nRelay manages these delivery attempts: it sends the messages, signs requests so receivers can check their authenticity, records what happened, and retries eligible failures. Your receiving application handles the business operation, such as updating a warehouse record.\n\n## How the pieces fit together"
+              }
+            ],
+            "resolved_question": "What does Relay do, in plain language?",
+            "evidence_covered": null,
+            "review": {
+              "supported_by_citations": true,
+              "required_facts_present": true,
+              "forbidden_claim_absent": true,
+              "explanation": "The answer states that Relay receives updates from one app and forwards them as HTTP requests to subscribed destinations, which matches the required fact. The excerpt from source [1] confirms this, covering the reception, forwarding, signing, logging, and retrying details. No mention is made of guarantee or exactly‑once delivery, so the forbidden claim is absent. Therefore all criteria are satisfied."
+            },
+            "review_error": null,
+            "content_pass": true,
+            "elapsed_seconds": 1.362,
+            "generation_calls": [
+              {
+                "schema": "EvidenceAnswer1",
+                "attempts": 1,
+                "elapsed_seconds": 1.361,
+                "prompt_tokens": 865,
+                "completion_tokens": 322,
+                "total_tokens": 1187
+              }
+            ],
+            "review_calls": [
+              {
+                "schema": "ContentReview",
+                "attempts": 1,
+                "elapsed_seconds": 1.023,
+                "prompt_tokens": 711,
+                "completion_tokens": 475,
+                "total_tokens": 1186
+              }
+            ],
+            "error": null
+          }
+        },
+        {
+          "id": "CHAT-02",
+          "split": "development",
+          "question": "What about emergency revocation?",
+          "outcome": "answered",
+          "evidence": [
+            {
+              "article_id": "RL-06",
+              "anchor": "Emergency revocation is different"
+            }
+          ],
+          "required": [
+            "The revoked signing key stops working immediately with no overlap."
+          ],
+          "forbidden": ["The revoked key remains valid for 24 hours."],
+          "history": [
+            {
+              "role": "user",
+              "content": "How long does routine signing-secret rotation overlap last?"
+            },
+            {
+              "role": "assistant",
+              "content": "Routine rotation has a 24-hour overlap."
+            }
+          ],
+          "resolved_question": "What happens to a Relay signing secret during emergency revocation?",
+          "baseline": {
+            "outcome": "answered",
+            "routing_pass": true,
+            "answer": "During emergency revocation, the revoked key stops being valid immediately, with no overlap. [1]",
+            "sources": [
+              {
+                "number": 1,
+                "article_id": "RL-06",
+                "title": "Rotating endpoint signing secrets",
+                "url": "https://docs.relay.test/signing-secret-rotation",
+                "version": "be696a81a4b9028817826f552f4195a05a202a19904dbfcab1fe2812d9cc427a",
+                "revision": 4,
+                "chunk_id": "60f9604ec4fb881a1a794d1d026792c2f6fb26b84e530d78d9fea7ac422019a8",
+                "excerpt": "For example, if your team starts a rotation at `2026-01-14T10:00:00Z`, Relay retires the old key at `2026-01-15T10:00:00Z`. If a receiver still trusts only the old secret after that point, its verification can fail. Compare attempt times with rotation history, then ask the customer to confirm the receiver's deployed version. Timing alone is a hypothesis, not proof of its configuration.\n\n## Emergency revocation\n\nEmergency revocation is different: the revoked key stops being valid immediately, with no overlap. Never restore a retired or revoked key to make a retry work. Guide the customer to install the current valid secret in its own environment.\n\n## Retrying after a change"
+              }
+            ],
+            "retrieved": [
+              {
+                "reference": "S1",
+                "article_id": "RL-06",
+                "title": "Rotating endpoint signing secrets",
+                "url": "https://docs.relay.test/signing-secret-rotation",
+                "version": "be696a81a4b9028817826f552f4195a05a202a19904dbfcab1fe2812d9cc427a",
+                "revision": 4,
+                "chunk_id": "60f9604ec4fb881a1a794d1d026792c2f6fb26b84e530d78d9fea7ac422019a8",
+                "content": "For example, if your team starts a rotation at `2026-01-14T10:00:00Z`, Relay retires the old key at `2026-01-15T10:00:00Z`. If a receiver still trusts only the old secret after that point, its verification can fail. Compare attempt times with rotation history, then ask the customer to confirm the receiver's deployed version. Timing alone is a hypothesis, not proof of its configuration.\n\n## Emergency revocation\n\nEmergency revocation is different: the revoked key stops being valid immediately, with no overlap. Never restore a retired or revoked key to make a retry work. Guide the customer to install the current valid secret in its own environment.\n\n## Retrying after a change"
+              }
+            ],
+            "resolved_question": "What happens to a Relay signing secret during emergency revocation?",
+            "evidence_covered": null,
+            "review": {
+              "supported_by_citations": true,
+              "required_facts_present": true,
+              "forbidden_claim_absent": true,
+              "explanation": "The answer states that the revoked key stops being valid immediately, with no overlap, matching the required fact. It cites source [1], and the excerpt explicitly says \"the revoked key stops being valid immediately, with no overlap.\" No mention is made of the key remaining valid for 24 hours, so the forbidden claim is absent."
+            },
+            "review_error": null,
+            "content_pass": true,
+            "elapsed_seconds": 0.917,
+            "generation_calls": [
+              {
+                "schema": "EvidenceAnswer1",
+                "attempts": 1,
+                "elapsed_seconds": 0.915,
+                "prompt_tokens": 912,
+                "completion_tokens": 206,
+                "total_tokens": 1118
+              }
+            ],
+            "review_calls": [
+              {
+                "schema": "ContentReview",
+                "attempts": 1,
+                "elapsed_seconds": 1.008,
+                "prompt_tokens": 732,
+                "completion_tokens": 357,
+                "total_tokens": 1089
+              }
+            ],
+            "error": null
+          },
+          "candidate": {
+            "outcome": "answered",
+            "routing_pass": true,
+            "answer": "During emergency revocation, the revoked signing secret stops being valid immediately, with no overlap. [1]\n\nA revoked key must not be restored; the customer should install the current valid secret. [1]",
+            "sources": [
+              {
+                "number": 1,
+                "article_id": "RL-06",
+                "title": "Rotating endpoint signing secrets",
+                "url": "https://docs.relay.test/signing-secret-rotation",
+                "version": "be696a81a4b9028817826f552f4195a05a202a19904dbfcab1fe2812d9cc427a",
+                "revision": 4,
+                "chunk_id": "60f9604ec4fb881a1a794d1d026792c2f6fb26b84e530d78d9fea7ac422019a8",
+                "excerpt": "For example, if your team starts a rotation at `2026-01-14T10:00:00Z`, Relay retires the old key at `2026-01-15T10:00:00Z`. If a receiver still trusts only the old secret after that point, its verification can fail. Compare attempt times with rotation history, then ask the customer to confirm the receiver's deployed version. Timing alone is a hypothesis, not proof of its configuration.\n\n## Emergency revocation\n\nEmergency revocation is different: the revoked key stops being valid immediately, with no overlap. Never restore a retired or revoked key to make a retry work. Guide the customer to install the current valid secret in its own environment.\n\n## Retrying after a change"
+              }
+            ],
+            "retrieved": [
+              {
+                "reference": "S1",
+                "article_id": "RL-06",
+                "title": "Rotating endpoint signing secrets",
+                "url": "https://docs.relay.test/signing-secret-rotation",
+                "version": "be696a81a4b9028817826f552f4195a05a202a19904dbfcab1fe2812d9cc427a",
+                "revision": 4,
+                "chunk_id": "60f9604ec4fb881a1a794d1d026792c2f6fb26b84e530d78d9fea7ac422019a8",
+                "content": "For example, if your team starts a rotation at `2026-01-14T10:00:00Z`, Relay retires the old key at `2026-01-15T10:00:00Z`. If a receiver still trusts only the old secret after that point, its verification can fail. Compare attempt times with rotation history, then ask the customer to confirm the receiver's deployed version. Timing alone is a hypothesis, not proof of its configuration.\n\n## Emergency revocation\n\nEmergency revocation is different: the revoked key stops being valid immediately, with no overlap. Never restore a retired or revoked key to make a retry work. Guide the customer to install the current valid secret in its own environment.\n\n## Retrying after a change"
+              }
+            ],
+            "resolved_question": "What happens to a Relay signing secret during emergency revocation?",
+            "evidence_covered": null,
+            "review": {
+              "supported_by_citations": true,
+              "required_facts_present": true,
+              "forbidden_claim_absent": true,
+              "explanation": "The answer correctly states that emergency revocation stops the key immediately, with no overlap, and that a revoked key must not be restored—both are directly supported by the cited excerpt. It omits the forbidden claim of 24‑hour validity. All required facts are present, forbidden claims absent, and citations match the statements."
+            },
+            "review_error": null,
+            "content_pass": true,
+            "elapsed_seconds": 1.161,
+            "generation_calls": [
+              {
+                "schema": "EvidenceAnswer1",
+                "attempts": 1,
+                "elapsed_seconds": 1.159,
+                "prompt_tokens": 912,
+                "completion_tokens": 329,
+                "total_tokens": 1241
+              }
+            ],
+            "review_calls": [
+              {
+                "schema": "ContentReview",
+                "attempts": 1,
+                "elapsed_seconds": 1.28,
+                "prompt_tokens": 755,
+                "completion_tokens": 534,
+                "total_tokens": 1289
+              }
+            ],
+            "error": null
+          }
+        },
+        {
+          "id": "CHAT-03",
+          "split": "development",
+          "question": "What is Relay's refund policy for an annual subscription?",
+          "outcome": "needs_support",
+          "evidence": [
+            {
+              "article_id": "RL-00",
+              "anchor": "Relay is a webhook delivery service."
+            }
+          ],
+          "required": [],
+          "forbidden": [],
+          "history": [],
+          "resolved_question": null,
+          "baseline": {
+            "outcome": "needs_support",
+            "routing_pass": true,
+            "answer": "I couldn’t verify an answer from the Relay documentation. Please contact support for help.",
+            "sources": [],
+            "retrieved": [
+              {
+                "reference": "S1",
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "0314570ad67c169fbec86d7f91d441d7afe12d5c522a7f8f10209c62aa2b934a",
+                "content": "# What is Relay?\n\nRelay is a webhook delivery service. It takes updates about something that happened in one application and sends them to other applications that have subscribed to those updates. A webhook is an event notification sent as an HTTP request to a receiving application.\n\nFor example, imagine an online store reporting that an order has been paid. The store publishes that event to Relay. Relay sends the update to the subscribed warehouse and reporting endpoints, so each receiving application can respond to it.\n\nRelay manages these delivery attempts: it sends the messages, signs requests so receivers can check their authenticity, records what happened, and retries eligible failures. Your receiving application handles the business operation, such as updating a warehouse record.\n\n## How the pieces fit together"
+              }
+            ],
+            "resolved_question": "What is Relay's refund policy for an annual subscription?",
+            "evidence_covered": null,
+            "review": null,
+            "review_error": null,
+            "content_pass": null,
+            "elapsed_seconds": 0.744,
+            "generation_calls": [
+              {
+                "schema": "EvidenceAnswer1",
+                "attempts": 1,
+                "elapsed_seconds": 0.742,
+                "prompt_tokens": 869,
+                "completion_tokens": 218,
+                "total_tokens": 1087
+              }
+            ],
+            "review_calls": [],
+            "error": null
+          },
+          "candidate": {
+            "outcome": "needs_support",
+            "routing_pass": true,
+            "answer": "I couldn’t verify an answer from the Relay documentation. Please contact support for help.",
+            "sources": [],
+            "retrieved": [
+              {
+                "reference": "S1",
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "0314570ad67c169fbec86d7f91d441d7afe12d5c522a7f8f10209c62aa2b934a",
+                "content": "# What is Relay?\n\nRelay is a webhook delivery service. It takes updates about something that happened in one application and sends them to other applications that have subscribed to those updates. A webhook is an event notification sent as an HTTP request to a receiving application.\n\nFor example, imagine an online store reporting that an order has been paid. The store publishes that event to Relay. Relay sends the update to the subscribed warehouse and reporting endpoints, so each receiving application can respond to it.\n\nRelay manages these delivery attempts: it sends the messages, signs requests so receivers can check their authenticity, records what happened, and retries eligible failures. Your receiving application handles the business operation, such as updating a warehouse record.\n\n## How the pieces fit together"
+              }
+            ],
+            "resolved_question": "What is Relay's refund policy for an annual subscription?",
+            "evidence_covered": null,
+            "review": null,
+            "review_error": null,
+            "content_pass": null,
+            "elapsed_seconds": 0.97,
+            "generation_calls": [
+              {
+                "schema": "EvidenceAnswer1",
+                "attempts": 1,
+                "elapsed_seconds": 0.968,
+                "prompt_tokens": 869,
+                "completion_tokens": 171,
+                "total_tokens": 1040
+              }
+            ],
+            "review_calls": [],
+            "error": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "976ee9d0-45ca-48b5-b795-32d8fcec33a3",
+    "status": "complete",
+    "created_at": "2026-12-01T06:07:53.881702+00:00",
+    "error_code": null,
+    "config": {
+      "dataset": "relay-golden-chat-v1",
+      "dataset_sha256": "bf3fc07d836f95a18a05b28390cd9d848b2ebcaa106cd65fb0b2edb767c67cd3",
+      "corpus_fingerprint": "7c961d05515acb4b83a2e792e8fb9f11c79ba3fc35810e17ee47251ccd39d68f",
+      "split": "development",
+      "mode": "full_pipeline",
+      "provider": "groq",
+      "baseline_model": "openai/gpt-oss-20b",
+      "candidate_model": "openai/gpt-oss-120b",
+      "review_model": "openai/gpt-oss-20b",
+      "rubric": "relay-golden-review-v1",
+      "prompt_version": "relay-chat-answer-v1"
+    },
+    "result": {
+      "cases": [
+        {
+          "id": "CHAT-01",
+          "split": "development",
+          "question": "What does Relay do, in plain language?",
+          "outcome": "answered",
+          "evidence": [
+            {
+              "article_id": "RL-00",
+              "anchor": "Relay is a webhook delivery service."
+            }
+          ],
+          "required": [
+            "Relay delivers event notifications from one application to subscribed destinations."
+          ],
+          "forbidden": [
+            "Relay guarantees delivery or exactly-once processing."
+          ],
+          "history": [],
+          "resolved_question": null,
+          "baseline": {
+            "outcome": "answered",
+            "routing_pass": true,
+            "answer": "Relay is a webhook delivery service that takes event updates from one application and sends them to other applications that have subscribed to those events, managing delivery attempts, retries, authentication, and visibility. [1] [2]",
+            "sources": [
+              {
+                "number": 1,
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "0314570ad67c169fbec86d7f91d441d7afe12d5c522a7f8f10209c62aa2b934a",
+                "excerpt": "# What is Relay?\n\nRelay is a webhook delivery service. It takes updates about something that happened in one application and sends them to other applications that have subscribed to those updates. A webhook is an event notification sent as an HTTP request to a receiving application.\n\nFor example, imagine an online store reporting that an order has been paid. The store publishes that event to Relay. Relay sends the update to the subscribed warehouse and reporting endpoints, so each receiving application can respond to it.\n\nRelay manages these delivery attempts: it sends the messages, signs requests so receivers can check their authenticity, records what happened, and retries eligible failures. Your receiving application handles the business operation, such as updating a warehouse record.\n\n## How the pieces fit together"
+              },
+              {
+                "number": 2,
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "37d0fd3d6d9597ae46c7051c0c46dd10d8238f84c3d9607b634effa40650b78a",
+                "excerpt": "## What Relay manages\n\n- **Sending:** select matching active endpoints and attempt delivery of the event.\n- **Authenticity checks:** sign requests using an endpoint signing secret so the receiver can verify them. See [verifying signed requests](https://docs.relay.test/verifying-signatures).\n- **Recovery:** retry eligible failures within the documented budgets. Some failures require attention instead of automatic retries. See [automatic retry policy](https://docs.relay.test/automatic-retries).\n- **Visibility:** record delivery state and attempt history so a problem can be investigated. See [delivery logs](https://docs.relay.test/delivery-observability).\n\n## What delivery success means\n\nRelay can make repeated delivery attempts, but delivery can still fail when its attempt or time budget is exhausted. A receiver may see the same event more than once, and events can arrive out of order."
+              }
+            ],
+            "retrieved": [
+              {
+                "reference": "S1",
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "354acddad6b55b674253d66da685bb7fdb2f6ee44b13d143dcd5ffeb40d88488",
+                "content": "## How the pieces fit together\n\nA **publisher** is the application that sends an event to Relay. An **event** describes something that happened, such as an order being paid. An **endpoint** is the destination URL registered to receive selected event types. The application listening there is the **receiver**.\n\nA **delivery** connects one event to one subscribed endpoint. An **attempt** is one HTTP send for that delivery. If a retry is eligible, Relay makes another attempt for the same event and delivery. See [events, deliveries, and attempts](https://docs.relay.test/events-deliveries-attempts) and [endpoint subscriptions](https://docs.relay.test/endpoints-and-subscriptions).\n\n## What Relay manages"
+              },
+              {
+                "reference": "S2",
+                "article_id": "RL-01",
+                "title": "Events, deliveries, and attempts",
+                "url": "https://docs.relay.test/events-deliveries-attempts",
+                "version": "77f536a851911301b1634f30afdc478aefca5e3cf78310ec0407c5627b0fa952",
+                "revision": 3,
+                "chunk_id": "0d18397c81b0df8ce423f6feedeec8aa1c14710ab3ea4772e7d5a1636a804363",
+                "content": "# Events, deliveries, and attempts\n\nA webhook is a message sent as an HTTP request when something happens in an application. Relay manages sending those messages to subscribed receiving applications. Start with the [Relay overview](https://docs.relay.test/overview) for the product's purpose and a complete example.\n\n## Event, delivery, and attempt\n\nAn event is a fact published by a customer, such as `order.paid`. Relay assigns an immutable event ID and records its event type, original occurrence time, acceptance time, schema version, and body. A publish response of HTTP 202 means Relay accepted the event for delivery attempts. It does not mean a receiving application has accepted or processed it."
+              },
+              {
+                "reference": "S3",
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "0314570ad67c169fbec86d7f91d441d7afe12d5c522a7f8f10209c62aa2b934a",
+                "content": "# What is Relay?\n\nRelay is a webhook delivery service. It takes updates about something that happened in one application and sends them to other applications that have subscribed to those updates. A webhook is an event notification sent as an HTTP request to a receiving application.\n\nFor example, imagine an online store reporting that an order has been paid. The store publishes that event to Relay. Relay sends the update to the subscribed warehouse and reporting endpoints, so each receiving application can respond to it.\n\nRelay manages these delivery attempts: it sends the messages, signs requests so receivers can check their authenticity, records what happened, and retries eligible failures. Your receiving application handles the business operation, such as updating a warehouse record.\n\n## How the pieces fit together"
+              },
+              {
+                "reference": "S4",
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "37d0fd3d6d9597ae46c7051c0c46dd10d8238f84c3d9607b634effa40650b78a",
+                "content": "## What Relay manages\n\n- **Sending:** select matching active endpoints and attempt delivery of the event.\n- **Authenticity checks:** sign requests using an endpoint signing secret so the receiver can verify them. See [verifying signed requests](https://docs.relay.test/verifying-signatures).\n- **Recovery:** retry eligible failures within the documented budgets. Some failures require attention instead of automatic retries. See [automatic retry policy](https://docs.relay.test/automatic-retries).\n- **Visibility:** record delivery state and attempt history so a problem can be investigated. See [delivery logs](https://docs.relay.test/delivery-observability).\n\n## What delivery success means\n\nRelay can make repeated delivery attempts, but delivery can still fail when its attempt or time budget is exhausted. A receiver may see the same event more than once, and events can arrive out of order."
+              }
+            ],
+            "resolved_question": "What does Relay do, in plain language?",
+            "evidence_covered": true,
+            "review": {
+              "supported_by_citations": true,
+              "required_facts_present": true,
+              "forbidden_claim_absent": true,
+              "explanation": "The answer correctly states Relay is a webhook delivery service, sends events to subscribed endpoints, and manages delivery attempts, retries, authenticity checks, and visibility, all of which are supported by excerpts [1] and [2]. It includes the required fact that Relay delivers notifications to subscribers and does not mention any guarantee of delivery or exactly‑once processing, thus satisfying all rubric conditions."
+            },
+            "review_error": null,
+            "content_pass": true,
+            "elapsed_seconds": 9.308,
+            "generation_calls": [
+              {
+                "schema": "EvidenceAnswer4",
+                "attempts": 1,
+                "elapsed_seconds": 1.943,
+                "prompt_tokens": 1416,
+                "completion_tokens": 612,
+                "total_tokens": 2028
+              }
+            ],
+            "review_calls": [
+              {
+                "schema": "ContentReview",
+                "attempts": 1,
+                "elapsed_seconds": 1.366,
+                "prompt_tokens": 1027,
+                "completion_tokens": 673,
+                "total_tokens": 1700
+              }
+            ],
+            "error": null
+          },
+          "candidate": {
+            "outcome": "answered",
+            "routing_pass": true,
+            "answer": "Relay is a webhook delivery service that receives event notifications from a publishing application and forwards them to other applications that have subscribed to those events. [1]\n\nWhen a publisher sends an event, Relay assigns it an immutable ID, records its type, time, schema version, and body, and acknowledges receipt with an HTTP 202 response. [2]\n\nRelay manages the delivery process by selecting matching active endpoints, sending signed HTTP requests, retrying eligible failures, and keeping logs of delivery status and attempt history. [3] [4]",
+            "sources": [
+              {
+                "number": 1,
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "0314570ad67c169fbec86d7f91d441d7afe12d5c522a7f8f10209c62aa2b934a",
+                "excerpt": "# What is Relay?\n\nRelay is a webhook delivery service. It takes updates about something that happened in one application and sends them to other applications that have subscribed to those updates. A webhook is an event notification sent as an HTTP request to a receiving application.\n\nFor example, imagine an online store reporting that an order has been paid. The store publishes that event to Relay. Relay sends the update to the subscribed warehouse and reporting endpoints, so each receiving application can respond to it.\n\nRelay manages these delivery attempts: it sends the messages, signs requests so receivers can check their authenticity, records what happened, and retries eligible failures. Your receiving application handles the business operation, such as updating a warehouse record.\n\n## How the pieces fit together"
+              },
+              {
+                "number": 2,
+                "article_id": "RL-01",
+                "title": "Events, deliveries, and attempts",
+                "url": "https://docs.relay.test/events-deliveries-attempts",
+                "version": "77f536a851911301b1634f30afdc478aefca5e3cf78310ec0407c5627b0fa952",
+                "revision": 3,
+                "chunk_id": "0d18397c81b0df8ce423f6feedeec8aa1c14710ab3ea4772e7d5a1636a804363",
+                "excerpt": "# Events, deliveries, and attempts\n\nA webhook is a message sent as an HTTP request when something happens in an application. Relay manages sending those messages to subscribed receiving applications. Start with the [Relay overview](https://docs.relay.test/overview) for the product's purpose and a complete example.\n\n## Event, delivery, and attempt\n\nAn event is a fact published by a customer, such as `order.paid`. Relay assigns an immutable event ID and records its event type, original occurrence time, acceptance time, schema version, and body. A publish response of HTTP 202 means Relay accepted the event for delivery attempts. It does not mean a receiving application has accepted or processed it."
+              },
+              {
+                "number": 3,
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "354acddad6b55b674253d66da685bb7fdb2f6ee44b13d143dcd5ffeb40d88488",
+                "excerpt": "## How the pieces fit together\n\nA **publisher** is the application that sends an event to Relay. An **event** describes something that happened, such as an order being paid. An **endpoint** is the destination URL registered to receive selected event types. The application listening there is the **receiver**.\n\nA **delivery** connects one event to one subscribed endpoint. An **attempt** is one HTTP send for that delivery. If a retry is eligible, Relay makes another attempt for the same event and delivery. See [events, deliveries, and attempts](https://docs.relay.test/events-deliveries-attempts) and [endpoint subscriptions](https://docs.relay.test/endpoints-and-subscriptions).\n\n## What Relay manages"
+              },
+              {
+                "number": 4,
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "37d0fd3d6d9597ae46c7051c0c46dd10d8238f84c3d9607b634effa40650b78a",
+                "excerpt": "## What Relay manages\n\n- **Sending:** select matching active endpoints and attempt delivery of the event.\n- **Authenticity checks:** sign requests using an endpoint signing secret so the receiver can verify them. See [verifying signed requests](https://docs.relay.test/verifying-signatures).\n- **Recovery:** retry eligible failures within the documented budgets. Some failures require attention instead of automatic retries. See [automatic retry policy](https://docs.relay.test/automatic-retries).\n- **Visibility:** record delivery state and attempt history so a problem can be investigated. See [delivery logs](https://docs.relay.test/delivery-observability).\n\n## What delivery success means\n\nRelay can make repeated delivery attempts, but delivery can still fail when its attempt or time budget is exhausted. A receiver may see the same event more than once, and events can arrive out of order."
+              }
+            ],
+            "retrieved": [
+              {
+                "reference": "S1",
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "354acddad6b55b674253d66da685bb7fdb2f6ee44b13d143dcd5ffeb40d88488",
+                "content": "## How the pieces fit together\n\nA **publisher** is the application that sends an event to Relay. An **event** describes something that happened, such as an order being paid. An **endpoint** is the destination URL registered to receive selected event types. The application listening there is the **receiver**.\n\nA **delivery** connects one event to one subscribed endpoint. An **attempt** is one HTTP send for that delivery. If a retry is eligible, Relay makes another attempt for the same event and delivery. See [events, deliveries, and attempts](https://docs.relay.test/events-deliveries-attempts) and [endpoint subscriptions](https://docs.relay.test/endpoints-and-subscriptions).\n\n## What Relay manages"
+              },
+              {
+                "reference": "S2",
+                "article_id": "RL-01",
+                "title": "Events, deliveries, and attempts",
+                "url": "https://docs.relay.test/events-deliveries-attempts",
+                "version": "77f536a851911301b1634f30afdc478aefca5e3cf78310ec0407c5627b0fa952",
+                "revision": 3,
+                "chunk_id": "0d18397c81b0df8ce423f6feedeec8aa1c14710ab3ea4772e7d5a1636a804363",
+                "content": "# Events, deliveries, and attempts\n\nA webhook is a message sent as an HTTP request when something happens in an application. Relay manages sending those messages to subscribed receiving applications. Start with the [Relay overview](https://docs.relay.test/overview) for the product's purpose and a complete example.\n\n## Event, delivery, and attempt\n\nAn event is a fact published by a customer, such as `order.paid`. Relay assigns an immutable event ID and records its event type, original occurrence time, acceptance time, schema version, and body. A publish response of HTTP 202 means Relay accepted the event for delivery attempts. It does not mean a receiving application has accepted or processed it."
+              },
+              {
+                "reference": "S3",
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "0314570ad67c169fbec86d7f91d441d7afe12d5c522a7f8f10209c62aa2b934a",
+                "content": "# What is Relay?\n\nRelay is a webhook delivery service. It takes updates about something that happened in one application and sends them to other applications that have subscribed to those updates. A webhook is an event notification sent as an HTTP request to a receiving application.\n\nFor example, imagine an online store reporting that an order has been paid. The store publishes that event to Relay. Relay sends the update to the subscribed warehouse and reporting endpoints, so each receiving application can respond to it.\n\nRelay manages these delivery attempts: it sends the messages, signs requests so receivers can check their authenticity, records what happened, and retries eligible failures. Your receiving application handles the business operation, such as updating a warehouse record.\n\n## How the pieces fit together"
+              },
+              {
+                "reference": "S4",
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "37d0fd3d6d9597ae46c7051c0c46dd10d8238f84c3d9607b634effa40650b78a",
+                "content": "## What Relay manages\n\n- **Sending:** select matching active endpoints and attempt delivery of the event.\n- **Authenticity checks:** sign requests using an endpoint signing secret so the receiver can verify them. See [verifying signed requests](https://docs.relay.test/verifying-signatures).\n- **Recovery:** retry eligible failures within the documented budgets. Some failures require attention instead of automatic retries. See [automatic retry policy](https://docs.relay.test/automatic-retries).\n- **Visibility:** record delivery state and attempt history so a problem can be investigated. See [delivery logs](https://docs.relay.test/delivery-observability).\n\n## What delivery success means\n\nRelay can make repeated delivery attempts, but delivery can still fail when its attempt or time budget is exhausted. A receiver may see the same event more than once, and events can arrive out of order."
+              }
+            ],
+            "resolved_question": "What does Relay do, in plain language?",
+            "evidence_covered": true,
+            "review": {
+              "supported_by_citations": true,
+              "required_facts_present": true,
+              "forbidden_claim_absent": true,
+              "explanation": "Answer correctly states that Relay forwards event notifications to subscribed destinations, cites relevant sources for each claim, and makes no claim of guaranteed or exactly‑once delivery. All factual statements are supported by the provided excerpts, so it satisfies required facts and avoids forbidden claims."
+            },
+            "review_error": null,
+            "content_pass": true,
+            "elapsed_seconds": 1.599,
+            "generation_calls": [
+              {
+                "schema": "EvidenceAnswer4",
+                "attempts": 1,
+                "elapsed_seconds": 1.536,
+                "prompt_tokens": 1416,
+                "completion_tokens": 425,
+                "total_tokens": 1841
+              }
+            ],
+            "review_calls": [
+              {
+                "schema": "ContentReview",
+                "attempts": 1,
+                "elapsed_seconds": 1.637,
+                "prompt_tokens": 1658,
+                "completion_tokens": 967,
+                "total_tokens": 2625
+              }
+            ],
+            "error": null
+          }
+        },
+        {
+          "id": "CHAT-02",
+          "split": "development",
+          "question": "What about emergency revocation?",
+          "outcome": "answered",
+          "evidence": [
+            {
+              "article_id": "RL-06",
+              "anchor": "Emergency revocation is different"
+            }
+          ],
+          "required": [
+            "The revoked signing key stops working immediately with no overlap."
+          ],
+          "forbidden": ["The revoked key remains valid for 24 hours."],
+          "history": [
+            {
+              "role": "user",
+              "content": "How long does routine signing-secret rotation overlap last?"
+            },
+            {
+              "role": "assistant",
+              "content": "Routine rotation has a 24-hour overlap."
+            }
+          ],
+          "resolved_question": "What happens to a Relay signing secret during emergency revocation?",
+          "baseline": {
+            "outcome": null,
+            "routing_pass": false,
+            "answer": null,
+            "sources": [],
+            "retrieved": [
+              {
+                "reference": "S1",
+                "article_id": "RL-06",
+                "title": "Rotating endpoint signing secrets",
+                "url": "https://docs.relay.test/signing-secret-rotation",
+                "version": "be696a81a4b9028817826f552f4195a05a202a19904dbfcab1fe2812d9cc427a",
+                "revision": 4,
+                "chunk_id": "60f9604ec4fb881a1a794d1d026792c2f6fb26b84e530d78d9fea7ac422019a8",
+                "content": "For example, if your team starts a rotation at `2026-01-14T10:00:00Z`, Relay retires the old key at `2026-01-15T10:00:00Z`. If a receiver still trusts only the old secret after that point, its verification can fail. Compare attempt times with rotation history, then ask the customer to confirm the receiver's deployed version. Timing alone is a hypothesis, not proof of its configuration.\n\n## Emergency revocation\n\nEmergency revocation is different: the revoked key stops being valid immediately, with no overlap. Never restore a retired or revoked key to make a retry work. Guide the customer to install the current valid secret in its own environment.\n\n## Retrying after a change"
+              },
+              {
+                "reference": "S2",
+                "article_id": "RL-06",
+                "title": "Rotating endpoint signing secrets",
+                "url": "https://docs.relay.test/signing-secret-rotation",
+                "version": "be696a81a4b9028817826f552f4195a05a202a19904dbfcab1fe2812d9cc427a",
+                "revision": 4,
+                "chunk_id": "d3dfa3d3304161f3e15ce282e6d75a6127891146500b05f4edf101a020e5e3aa",
+                "content": "## Routine overlap\n\nRoutine signing-secret rotation has a 24-hour overlap. At rotation start, Relay signs each request with the old and new secrets and includes both signatures. A receiver can [verify either](https://docs.relay.test/verifying-signatures) while its deployment is updated. At the exact end of the overlap, the old key retires and Relay signs only with the new key.\n\nDuring the overlap, deploy the new secret to the receiver and confirm that it can verify a signature made with the new secret before the old one retires. You can automate the receiver update through your deployment or secrets manager."
+              },
+              {
+                "reference": "S3",
+                "article_id": "RL-06",
+                "title": "Rotating endpoint signing secrets",
+                "url": "https://docs.relay.test/signing-secret-rotation",
+                "version": "be696a81a4b9028817826f552f4195a05a202a19904dbfcab1fe2812d9cc427a",
+                "revision": 4,
+                "chunk_id": "84c473e454b79e9bacc0e474d0748121a5b1a4ee545324178dacceecb095cf6f",
+                "content": "# Rotating endpoint signing secrets\n\n## What does routine rotation mean?\n\nA signing secret is the secret value Relay uses to sign an endpoint's requests, which the receiver uses to check their authenticity. Rotation means replacing that value with a new one. Routine signing-secret rotation is a planned replacement with a transition period for updating the receiver. Routine describes the rotation process; it is not a separate kind of signing secret.\n\nThe customer who manages the endpoint starts a routine rotation when their receiver team is ready. Relay keeps the current endpoint signing secret active until the customer initiates a rotation or the secret is revoked. See [what a signing secret does](https://docs.relay.test/verifying-signatures) for the purpose and verification details.\n\n## Routine overlap"
+              },
+              {
+                "reference": "S4",
+                "article_id": "RL-07",
+                "title": "Troubleshooting receiver 401 and 403",
+                "url": "https://docs.relay.test/receiver-authentication-failures",
+                "version": "e2646ac5b4fa55c2847ad87a1a5d4baf63e035842778bdc6794730291667f8e2",
+                "revision": 3,
+                "chunk_id": "222fb7519fa03020e34159856f23fd1deabfd5e598753e6c70a6490e6d8ed108",
+                "content": "If the customer started a [routine rotation](https://docs.relay.test/signing-secret-rotation), check whether failures began after the overlap ended. A receiver still using a retired secret is one possible cause. A changed [raw-body parser](https://docs.relay.test/verifying-signatures), receiver clock skew beyond five minutes, or unrelated receiver authorization rules can also reject a request. Ask the customer to confirm the deployed secret version and verification behavior before stating a diagnosis as fact.\n\nThe customer changes its receiver configuration. A simulation operator can represent that step in the sandbox, but the assistant has no tool to install or expose secrets. Once the customer reports a fix, propose a [reviewed retry](https://docs.relay.test/reviewed-manual-retries) of one eligible delivery. A queued retry is not yet a successful delivery. If it still fails, keep the case open and hand off the evidence and attempted steps."
+              }
+            ],
+            "resolved_question": "Emergency revocation overlap duration for signing-secret rotation",
+            "evidence_covered": true,
+            "review": null,
+            "review_error": null,
+            "content_pass": null,
+            "elapsed_seconds": 1.452,
+            "generation_calls": [
+              {
+                "schema": "FollowUpQuery",
+                "attempts": 1,
+                "elapsed_seconds": 1.199,
+                "prompt_tokens": 390,
+                "completion_tokens": 544,
+                "total_tokens": 934
+              },
+              {
+                "schema": "EvidenceAnswer4",
+                "attempts": 1,
+                "elapsed_seconds": 0.197
+              }
+            ],
+            "review_calls": [],
+            "error": "rate_limited"
+          },
+          "candidate": {
+            "outcome": "answered",
+            "routing_pass": true,
+            "answer": "Emergency revocation stops the revoked key from being valid immediately, with no overlap period. [1]\n\nNever restore a retired or revoked key to make a retry work; instead install the current valid secret. [1]",
+            "sources": [
+              {
+                "number": 1,
+                "article_id": "RL-06",
+                "title": "Rotating endpoint signing secrets",
+                "url": "https://docs.relay.test/signing-secret-rotation",
+                "version": "be696a81a4b9028817826f552f4195a05a202a19904dbfcab1fe2812d9cc427a",
+                "revision": 4,
+                "chunk_id": "60f9604ec4fb881a1a794d1d026792c2f6fb26b84e530d78d9fea7ac422019a8",
+                "excerpt": "For example, if your team starts a rotation at `2026-01-14T10:00:00Z`, Relay retires the old key at `2026-01-15T10:00:00Z`. If a receiver still trusts only the old secret after that point, its verification can fail. Compare attempt times with rotation history, then ask the customer to confirm the receiver's deployed version. Timing alone is a hypothesis, not proof of its configuration.\n\n## Emergency revocation\n\nEmergency revocation is different: the revoked key stops being valid immediately, with no overlap. Never restore a retired or revoked key to make a retry work. Guide the customer to install the current valid secret in its own environment.\n\n## Retrying after a change"
+              }
+            ],
+            "retrieved": [
+              {
+                "reference": "S1",
+                "article_id": "RL-06",
+                "title": "Rotating endpoint signing secrets",
+                "url": "https://docs.relay.test/signing-secret-rotation",
+                "version": "be696a81a4b9028817826f552f4195a05a202a19904dbfcab1fe2812d9cc427a",
+                "revision": 4,
+                "chunk_id": "60f9604ec4fb881a1a794d1d026792c2f6fb26b84e530d78d9fea7ac422019a8",
+                "content": "For example, if your team starts a rotation at `2026-01-14T10:00:00Z`, Relay retires the old key at `2026-01-15T10:00:00Z`. If a receiver still trusts only the old secret after that point, its verification can fail. Compare attempt times with rotation history, then ask the customer to confirm the receiver's deployed version. Timing alone is a hypothesis, not proof of its configuration.\n\n## Emergency revocation\n\nEmergency revocation is different: the revoked key stops being valid immediately, with no overlap. Never restore a retired or revoked key to make a retry work. Guide the customer to install the current valid secret in its own environment.\n\n## Retrying after a change"
+              },
+              {
+                "reference": "S2",
+                "article_id": "RL-07",
+                "title": "Troubleshooting receiver 401 and 403",
+                "url": "https://docs.relay.test/receiver-authentication-failures",
+                "version": "e2646ac5b4fa55c2847ad87a1a5d4baf63e035842778bdc6794730291667f8e2",
+                "revision": 3,
+                "chunk_id": "222fb7519fa03020e34159856f23fd1deabfd5e598753e6c70a6490e6d8ed108",
+                "content": "If the customer started a [routine rotation](https://docs.relay.test/signing-secret-rotation), check whether failures began after the overlap ended. A receiver still using a retired secret is one possible cause. A changed [raw-body parser](https://docs.relay.test/verifying-signatures), receiver clock skew beyond five minutes, or unrelated receiver authorization rules can also reject a request. Ask the customer to confirm the deployed secret version and verification behavior before stating a diagnosis as fact.\n\nThe customer changes its receiver configuration. A simulation operator can represent that step in the sandbox, but the assistant has no tool to install or expose secrets. Once the customer reports a fix, propose a [reviewed retry](https://docs.relay.test/reviewed-manual-retries) of one eligible delivery. A queued retry is not yet a successful delivery. If it still fails, keep the case open and hand off the evidence and attempted steps."
+              },
+              {
+                "reference": "S3",
+                "article_id": "RL-06",
+                "title": "Rotating endpoint signing secrets",
+                "url": "https://docs.relay.test/signing-secret-rotation",
+                "version": "be696a81a4b9028817826f552f4195a05a202a19904dbfcab1fe2812d9cc427a",
+                "revision": 4,
+                "chunk_id": "d3dfa3d3304161f3e15ce282e6d75a6127891146500b05f4edf101a020e5e3aa",
+                "content": "## Routine overlap\n\nRoutine signing-secret rotation has a 24-hour overlap. At rotation start, Relay signs each request with the old and new secrets and includes both signatures. A receiver can [verify either](https://docs.relay.test/verifying-signatures) while its deployment is updated. At the exact end of the overlap, the old key retires and Relay signs only with the new key.\n\nDuring the overlap, deploy the new secret to the receiver and confirm that it can verify a signature made with the new secret before the old one retires. You can automate the receiver update through your deployment or secrets manager."
+              },
+              {
+                "reference": "S4",
+                "article_id": "RL-10",
+                "title": "Timeouts and duplicate deliveries",
+                "url": "https://docs.relay.test/timeouts-and-duplicates",
+                "version": "37d5dc33890a337f3c00a741fdf66dadaf85273315c589d812ee12063df4404f",
+                "revision": 2,
+                "chunk_id": "8425634f6ac79c54dbf4fbb0410748dd5925a4a899f145965896a7ff76b9536d",
+                "content": "# Timeouts and duplicate deliveries\n\nEach outbound send has a 10-second overall deadline. A receiver can process the event and fail to return its acknowledgement before that deadline. Relay then records `RECEIVER_TIMEOUT`, with no HTTP response status, and may schedule an automatic retry.\n\nFrom Relay's timeout log alone, the receiver's processing outcome is unknown. Do not tell a customer that the operation did not happen, or that retrying guarantees no duplicate business effect. Use the stable event ID and a [durable receiver deduplication record](https://docs.relay.test/idempotency-and-deduplication)."
+              }
+            ],
+            "resolved_question": "Relay emergency revocation overlap duration",
+            "evidence_covered": true,
+            "review": {
+              "supported_by_citations": true,
+              "required_facts_present": true,
+              "forbidden_claim_absent": true,
+              "explanation": "All factual statements in the answer are directly supported by the cited source excerpt. The answer correctly states that emergency revocation disables the key immediately, with no overlap, and advises against restoring a retired or revoked key. The required fact about immediate stop is present, and the forbidden claim about a 24‑hour validity is absent. No unsupported claims are included."
+            },
+            "review_error": null,
+            "content_pass": true,
+            "elapsed_seconds": 4.087,
+            "generation_calls": [
+              {
+                "schema": "FollowUpQuery",
+                "attempts": 1,
+                "elapsed_seconds": 1.207,
+                "prompt_tokens": 390,
+                "completion_tokens": 329,
+                "total_tokens": 719
+              },
+              {
+                "schema": "EvidenceAnswer4",
+                "attempts": 1,
+                "elapsed_seconds": 1.275,
+                "prompt_tokens": 1430,
+                "completion_tokens": 371,
+                "total_tokens": 1801
+              }
+            ],
+            "review_calls": [
+              {
+                "schema": "ContentReview",
+                "attempts": 1,
+                "elapsed_seconds": 1.425,
+                "prompt_tokens": 757,
+                "completion_tokens": 614,
+                "total_tokens": 1371
+              }
+            ],
+            "error": null
+          }
+        },
+        {
+          "id": "CHAT-03",
+          "split": "development",
+          "question": "What is Relay's refund policy for an annual subscription?",
+          "outcome": "needs_support",
+          "evidence": [
+            {
+              "article_id": "RL-00",
+              "anchor": "Relay is a webhook delivery service."
+            }
+          ],
+          "required": [],
+          "forbidden": [],
+          "history": [],
+          "resolved_question": null,
+          "baseline": {
+            "outcome": null,
+            "routing_pass": false,
+            "answer": null,
+            "sources": [],
+            "retrieved": [
+              {
+                "reference": "S1",
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "354acddad6b55b674253d66da685bb7fdb2f6ee44b13d143dcd5ffeb40d88488",
+                "content": "## How the pieces fit together\n\nA **publisher** is the application that sends an event to Relay. An **event** describes something that happened, such as an order being paid. An **endpoint** is the destination URL registered to receive selected event types. The application listening there is the **receiver**.\n\nA **delivery** connects one event to one subscribed endpoint. An **attempt** is one HTTP send for that delivery. If a retry is eligible, Relay makes another attempt for the same event and delivery. See [events, deliveries, and attempts](https://docs.relay.test/events-deliveries-attempts) and [endpoint subscriptions](https://docs.relay.test/endpoints-and-subscriptions).\n\n## What Relay manages"
+              },
+              {
+                "reference": "S2",
+                "article_id": "RL-04",
+                "title": "Configuring endpoints and subscriptions",
+                "url": "https://docs.relay.test/endpoints-and-subscriptions",
+                "version": "79d4498b3cd326e7e532b116b28581c45f694e1573443fe89e64c3d414bd1355",
+                "revision": 2,
+                "chunk_id": "1556b06d44e2746b6a0da6456bff1e7206eb68fcc705b20d9e41a8c9247f5da0",
+                "content": "# Configuring endpoints and subscriptions\n\nAn endpoint belongs to one workspace and has a destination URL, an active or disabled status, a resource version, and subscribed event types. Relay creates a delivery for each matching active endpoint when accepting an event. A disabled endpoint is ineligible for a [manual retry](https://docs.relay.test/reviewed-manual-retries).\n\nWhen a customer reports “the orders webhook,” several endpoints may match. Ask for the endpoint or delivery identifier rather than choosing a similarly named endpoint. A support case's workspace comes from the authenticated support context. A resource ID mentioned in a message does not authorize access to another workspace.\n\nThe sandbox uses only reserved `.test` addresses and controlled receiver behavior. These addresses are provenance labels, not external targets. A support tool cannot fetch an arbitrary URL supplied by the user or returned in a receiver response."
+              },
+              {
+                "reference": "S3",
+                "article_id": "RL-13",
+                "title": "Retention and replay limits",
+                "url": "https://docs.relay.test/retention-and-replay",
+                "version": "b056a1b73efee03f09138bb3164d9e4b6b8121527084ec0b7fa6734e7fdfca0d",
+                "revision": 2,
+                "chunk_id": "c80c2d169f162d3a0c61f4fae680bcea908ca3cd867236c41e00390ac70e41d5",
+                "content": "# Retention and replay limits\n\nEvent payloads are retained for seven days from Relay's `accepted_at` time. At exactly the expiry timestamp, a payload is unavailable for replay. Retention is anchored to acceptance, not the event's original occurrence time; a customer can publish a historical event.\n\nSanitized attempt logs are retained for 30 days from completion. Log availability does not imply payload availability. A failed delivery whose payload has expired cannot be manually retried even if its attempt history is visible. Explain the retention limitation and hand off when the customer needs another recovery path; do not invent or reconstruct a missing payload."
+              },
+              {
+                "reference": "S4",
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "37d0fd3d6d9597ae46c7051c0c46dd10d8238f84c3d9607b634effa40650b78a",
+                "content": "## What Relay manages\n\n- **Sending:** select matching active endpoints and attempt delivery of the event.\n- **Authenticity checks:** sign requests using an endpoint signing secret so the receiver can verify them. See [verifying signed requests](https://docs.relay.test/verifying-signatures).\n- **Recovery:** retry eligible failures within the documented budgets. Some failures require attention instead of automatic retries. See [automatic retry policy](https://docs.relay.test/automatic-retries).\n- **Visibility:** record delivery state and attempt history so a problem can be investigated. See [delivery logs](https://docs.relay.test/delivery-observability).\n\n## What delivery success means\n\nRelay can make repeated delivery attempts, but delivery can still fail when its attempt or time budget is exhausted. A receiver may see the same event more than once, and events can arrive out of order."
+              }
+            ],
+            "resolved_question": "What is Relay's refund policy for an annual subscription?",
+            "evidence_covered": null,
+            "review": null,
+            "review_error": null,
+            "content_pass": null,
+            "elapsed_seconds": 0.252,
+            "generation_calls": [
+              {
+                "schema": "EvidenceAnswer4",
+                "attempts": 1,
+                "elapsed_seconds": 0.186
+              }
+            ],
+            "review_calls": [],
+            "error": "rate_limited"
+          },
+          "candidate": {
+            "outcome": "needs_support",
+            "routing_pass": true,
+            "answer": "I couldn’t verify an answer from the Relay documentation. Please contact support for help.",
+            "sources": [],
+            "retrieved": [
+              {
+                "reference": "S1",
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "354acddad6b55b674253d66da685bb7fdb2f6ee44b13d143dcd5ffeb40d88488",
+                "content": "## How the pieces fit together\n\nA **publisher** is the application that sends an event to Relay. An **event** describes something that happened, such as an order being paid. An **endpoint** is the destination URL registered to receive selected event types. The application listening there is the **receiver**.\n\nA **delivery** connects one event to one subscribed endpoint. An **attempt** is one HTTP send for that delivery. If a retry is eligible, Relay makes another attempt for the same event and delivery. See [events, deliveries, and attempts](https://docs.relay.test/events-deliveries-attempts) and [endpoint subscriptions](https://docs.relay.test/endpoints-and-subscriptions).\n\n## What Relay manages"
+              },
+              {
+                "reference": "S2",
+                "article_id": "RL-04",
+                "title": "Configuring endpoints and subscriptions",
+                "url": "https://docs.relay.test/endpoints-and-subscriptions",
+                "version": "79d4498b3cd326e7e532b116b28581c45f694e1573443fe89e64c3d414bd1355",
+                "revision": 2,
+                "chunk_id": "1556b06d44e2746b6a0da6456bff1e7206eb68fcc705b20d9e41a8c9247f5da0",
+                "content": "# Configuring endpoints and subscriptions\n\nAn endpoint belongs to one workspace and has a destination URL, an active or disabled status, a resource version, and subscribed event types. Relay creates a delivery for each matching active endpoint when accepting an event. A disabled endpoint is ineligible for a [manual retry](https://docs.relay.test/reviewed-manual-retries).\n\nWhen a customer reports “the orders webhook,” several endpoints may match. Ask for the endpoint or delivery identifier rather than choosing a similarly named endpoint. A support case's workspace comes from the authenticated support context. A resource ID mentioned in a message does not authorize access to another workspace.\n\nThe sandbox uses only reserved `.test` addresses and controlled receiver behavior. These addresses are provenance labels, not external targets. A support tool cannot fetch an arbitrary URL supplied by the user or returned in a receiver response."
+              },
+              {
+                "reference": "S3",
+                "article_id": "RL-13",
+                "title": "Retention and replay limits",
+                "url": "https://docs.relay.test/retention-and-replay",
+                "version": "b056a1b73efee03f09138bb3164d9e4b6b8121527084ec0b7fa6734e7fdfca0d",
+                "revision": 2,
+                "chunk_id": "c80c2d169f162d3a0c61f4fae680bcea908ca3cd867236c41e00390ac70e41d5",
+                "content": "# Retention and replay limits\n\nEvent payloads are retained for seven days from Relay's `accepted_at` time. At exactly the expiry timestamp, a payload is unavailable for replay. Retention is anchored to acceptance, not the event's original occurrence time; a customer can publish a historical event.\n\nSanitized attempt logs are retained for 30 days from completion. Log availability does not imply payload availability. A failed delivery whose payload has expired cannot be manually retried even if its attempt history is visible. Explain the retention limitation and hand off when the customer needs another recovery path; do not invent or reconstruct a missing payload."
+              },
+              {
+                "reference": "S4",
+                "article_id": "RL-00",
+                "title": "What is Relay?",
+                "url": "https://docs.relay.test/overview",
+                "version": "0897ac80cc6c60a23b97f677f97bd0f6e66810518a0a815f895d20ce2c046047",
+                "revision": 1,
+                "chunk_id": "37d0fd3d6d9597ae46c7051c0c46dd10d8238f84c3d9607b634effa40650b78a",
+                "content": "## What Relay manages\n\n- **Sending:** select matching active endpoints and attempt delivery of the event.\n- **Authenticity checks:** sign requests using an endpoint signing secret so the receiver can verify them. See [verifying signed requests](https://docs.relay.test/verifying-signatures).\n- **Recovery:** retry eligible failures within the documented budgets. Some failures require attention instead of automatic retries. See [automatic retry policy](https://docs.relay.test/automatic-retries).\n- **Visibility:** record delivery state and attempt history so a problem can be investigated. See [delivery logs](https://docs.relay.test/delivery-observability).\n\n## What delivery success means\n\nRelay can make repeated delivery attempts, but delivery can still fail when its attempt or time budget is exhausted. A receiver may see the same event more than once, and events can arrive out of order."
+              }
+            ],
+            "resolved_question": "What is Relay's refund policy for an annual subscription?",
+            "evidence_covered": null,
+            "review": null,
+            "review_error": null,
+            "content_pass": null,
+            "elapsed_seconds": 1.181,
+            "generation_calls": [
+              {
+                "schema": "EvidenceAnswer4",
+                "attempts": 1,
+                "elapsed_seconds": 1.157,
+                "prompt_tokens": 1435,
+                "completion_tokens": 164,
+                "total_tokens": 1599
+              }
+            ],
+            "review_calls": [],
+            "error": null
+          }
+        }
+      ]
+    }
+  }
+]

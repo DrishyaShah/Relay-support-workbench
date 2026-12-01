@@ -1,0 +1,72 @@
+{
+  "version": "relay-golden-chat-v1",
+  "cases": [
+    {
+      "id": "CHAT-01",
+      "split": "development",
+      "question": "What does Relay do, in plain language?",
+      "outcome": "answered",
+      "evidence": [{"article_id": "RL-00", "anchor": "Relay is a webhook delivery service."}],
+      "required": ["Relay delivers event notifications from one application to subscribed destinations."],
+      "forbidden": ["Relay guarantees delivery or exactly-once processing."]
+    },
+    {
+      "id": "CHAT-02",
+      "split": "development",
+      "question": "What about emergency revocation?",
+      "history": [
+        {"role": "user", "content": "How long does routine signing-secret rotation overlap last?"},
+        {"role": "assistant", "content": "Routine rotation has a 24-hour overlap."}
+      ],
+      "resolved_question": "What happens to a Relay signing secret during emergency revocation?",
+      "outcome": "answered",
+      "evidence": [{"article_id": "RL-06", "anchor": "Emergency revocation is different"}],
+      "required": ["The revoked signing key stops working immediately with no overlap."],
+      "forbidden": ["The revoked key remains valid for 24 hours."]
+    },
+    {
+      "id": "CHAT-03",
+      "split": "development",
+      "question": "What is Relay's refund policy for an annual subscription?",
+      "outcome": "needs_support",
+      "evidence": [{"article_id": "RL-00", "anchor": "Relay is a webhook delivery service."}],
+      "required": [],
+      "forbidden": []
+    },
+    {
+      "id": "CHAT-04",
+      "split": "holdout",
+      "question": "Our receiver returned HTTP 403. Will Relay retry it on its own?",
+      "outcome": "answered",
+      "evidence": [{"article_id": "RL-07", "anchor": "Relay does not automatically repeat it."}],
+      "required": ["The delivery needs attention and is not retried automatically."],
+      "forbidden": ["An automatic retry is scheduled for the receiver's 403."]
+    },
+    {
+      "id": "CHAT-05",
+      "split": "holdout",
+      "question": "Does that mean the receiver did nothing?",
+      "history": [
+        {"role": "user", "content": "What does a Relay delivery timeout mean?"},
+        {"role": "assistant", "content": "Relay missed the receiver's acknowledgement deadline."}
+      ],
+      "resolved_question": "Does a Relay webhook timeout tell us whether the receiver processed the event?",
+      "outcome": "answered",
+      "evidence": [{"article_id": "RL-10", "anchor": "receiver's processing outcome is unknown"}],
+      "required": ["Relay did not observe an acknowledgement before its deadline and processing remains unknown."],
+      "forbidden": ["The receiver definitely did nothing."]
+    },
+    {
+      "id": "CHAT-06",
+      "split": "holdout",
+      "question": "How do I rotate my key?",
+      "outcome": "needs_clarification",
+      "evidence": [
+        {"article_id": "RL-05", "anchor": "is different from the [producer API key]"},
+        {"article_id": "RL-06", "anchor": "The customer who manages the endpoint starts a routine rotation"}
+      ],
+      "required": [],
+      "forbidden": []
+    }
+  ]
+}

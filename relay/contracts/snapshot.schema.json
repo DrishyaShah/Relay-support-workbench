@@ -1,0 +1,937 @@
+{
+  "$defs": {
+    "Approval": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "actor_id": {
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "delivery_id": {
+          "title": "Delivery Id",
+          "type": "string"
+        },
+        "action": {
+          "const": "retry_delivery",
+          "title": "Action",
+          "type": "string"
+        },
+        "expected_delivery_version": {
+          "minimum": 1,
+          "title": "Expected Delivery Version",
+          "type": "integer"
+        },
+        "argument_digest": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Argument Digest",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "title": "Expires At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "workspace_id",
+        "case_id",
+        "actor_id",
+        "delivery_id",
+        "action",
+        "expected_delivery_version",
+        "argument_digest",
+        "created_at",
+        "expires_at"
+      ],
+      "title": "Approval",
+      "type": "object"
+    },
+    "Attempt": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "delivery_id": {
+          "title": "Delivery Id",
+          "type": "string"
+        },
+        "number": {
+          "minimum": 1,
+          "title": "Number",
+          "type": "integer"
+        },
+        "mode": {
+          "enum": [
+            "automatic",
+            "manual"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "completed_at": {
+          "format": "date-time",
+          "title": "Completed At",
+          "type": "string"
+        },
+        "http_status": {
+          "anyOf": [
+            {
+              "maximum": 599,
+              "minimum": 100,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Http Status"
+        },
+        "failure_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Failure Code"
+        },
+        "response_excerpt": {
+          "default": "",
+          "maxLength": 4096,
+          "title": "Response Excerpt",
+          "type": "string"
+        },
+        "retry_after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retry After"
+        },
+        "signing_key_version_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Signing Key Version Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "workspace_id",
+        "delivery_id",
+        "number",
+        "mode",
+        "started_at",
+        "completed_at",
+        "signing_key_version_ids"
+      ],
+      "title": "Attempt",
+      "type": "object"
+    },
+    "ConfigEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "endpoint_id": {
+          "title": "Endpoint Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "rotation_started",
+            "key_retired",
+            "key_revoked",
+            "endpoint_disabled"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "key_version_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Key Version Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "workspace_id",
+        "endpoint_id",
+        "kind",
+        "occurred_at",
+        "key_version_ids"
+      ],
+      "title": "ConfigEvent",
+      "type": "object"
+    },
+    "CustomerStatement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "at": {
+          "format": "date-time",
+          "title": "At",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "question",
+            "confirmation",
+            "receiver_update_report"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "workspace_id",
+        "case_id",
+        "at",
+        "text",
+        "kind"
+      ],
+      "title": "CustomerStatement",
+      "type": "object"
+    },
+    "Delivery": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "endpoint_id": {
+          "title": "Endpoint Id",
+          "type": "string"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "scheduled",
+            "queued",
+            "in_flight",
+            "needs_attention",
+            "failed",
+            "delivered"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "first_attempt_at": {
+          "format": "date-time",
+          "title": "First Attempt At",
+          "type": "string"
+        },
+        "automatic_attempts": {
+          "minimum": 0,
+          "title": "Automatic Attempts",
+          "type": "integer"
+        },
+        "manual_attempts": {
+          "minimum": 0,
+          "title": "Manual Attempts",
+          "type": "integer"
+        },
+        "failure_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Failure Code"
+        },
+        "next_attempt_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Attempt At"
+        }
+      },
+      "required": [
+        "id",
+        "workspace_id",
+        "endpoint_id",
+        "event_id",
+        "version",
+        "status",
+        "first_attempt_at",
+        "automatic_attempts",
+        "manual_attempts"
+      ],
+      "title": "Delivery",
+      "type": "object"
+    },
+    "Endpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "disabled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "subscriptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Subscriptions",
+          "type": "array"
+        },
+        "signing_key_versions": {
+          "items": {
+            "$ref": "#/$defs/KeyVersion"
+          },
+          "title": "Signing Key Versions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "workspace_id",
+        "name",
+        "url",
+        "version",
+        "status",
+        "subscriptions",
+        "signing_key_versions"
+      ],
+      "title": "Endpoint",
+      "type": "object"
+    },
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "event_type": {
+          "title": "Event Type",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "accepted_at": {
+          "format": "date-time",
+          "title": "Accepted At",
+          "type": "string"
+        },
+        "payload_expires_at": {
+          "format": "date-time",
+          "title": "Payload Expires At",
+          "type": "string"
+        },
+        "payload_summary": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Payload Summary",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "workspace_id",
+        "event_type",
+        "occurred_at",
+        "accepted_at",
+        "payload_expires_at",
+        "payload_summary"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "Incident": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "component": {
+          "enum": [
+            "delivery",
+            "publishing"
+          ],
+          "title": "Component",
+          "type": "string"
+        },
+        "workspace_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Workspace Ids",
+          "type": "array"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "resolved_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolved At"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "workspace_ids",
+        "started_at",
+        "summary"
+      ],
+      "title": "Incident",
+      "type": "object"
+    },
+    "KeyVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "active_from": {
+          "format": "date-time",
+          "title": "Active From",
+          "type": "string"
+        },
+        "retired_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retired At"
+        },
+        "revoked_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revoked At"
+        }
+      },
+      "required": [
+        "id",
+        "active_from"
+      ],
+      "title": "KeyVersion",
+      "type": "object"
+    },
+    "Operation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "delivery_id": {
+          "title": "Delivery Id",
+          "type": "string"
+        },
+        "approval_id": {
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "running",
+            "completed",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "attempt_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attempt Id"
+        }
+      },
+      "required": [
+        "id",
+        "workspace_id",
+        "delivery_id",
+        "approval_id",
+        "idempotency_key",
+        "status"
+      ],
+      "title": "Operation",
+      "type": "object"
+    },
+    "OutboxJob": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "operation_id": {
+          "title": "Operation Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "claimed",
+            "completed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "lease_expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lease Expires At"
+        }
+      },
+      "required": [
+        "id",
+        "workspace_id",
+        "operation_id",
+        "status"
+      ],
+      "title": "OutboxJob",
+      "type": "object"
+    },
+    "PublishLog": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "http_status": {
+          "maximum": 599,
+          "minimum": 100,
+          "title": "Http Status",
+          "type": "integer"
+        },
+        "event_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event Id"
+        },
+        "failure_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Failure Code"
+        }
+      },
+      "required": [
+        "id",
+        "workspace_id",
+        "occurred_at",
+        "http_status"
+      ],
+      "title": "PublishLog",
+      "type": "object"
+    },
+    "SupportCase": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "title": "Workspace Id",
+          "type": "string"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "waiting_on_customer",
+            "awaiting_approval",
+            "investigating",
+            "resolved"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "endpoint_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Endpoint Id"
+        },
+        "delivery_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delivery Id"
+        }
+      },
+      "required": [
+        "id",
+        "workspace_id",
+        "subject",
+        "status"
+      ],
+      "title": "SupportCase",
+      "type": "object"
+    },
+    "Workspace": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "timezone": {
+          "title": "Timezone",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "timezone"
+      ],
+      "title": "Workspace",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "clock": {
+      "format": "date-time",
+      "title": "Clock",
+      "type": "string"
+    },
+    "workspaces": {
+      "items": {
+        "$ref": "#/$defs/Workspace"
+      },
+      "title": "Workspaces",
+      "type": "array"
+    },
+    "endpoints": {
+      "items": {
+        "$ref": "#/$defs/Endpoint"
+      },
+      "title": "Endpoints",
+      "type": "array"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/Event"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "deliveries": {
+      "items": {
+        "$ref": "#/$defs/Delivery"
+      },
+      "title": "Deliveries",
+      "type": "array"
+    },
+    "attempts": {
+      "items": {
+        "$ref": "#/$defs/Attempt"
+      },
+      "title": "Attempts",
+      "type": "array"
+    },
+    "configuration_events": {
+      "items": {
+        "$ref": "#/$defs/ConfigEvent"
+      },
+      "title": "Configuration Events",
+      "type": "array"
+    },
+    "publish_logs": {
+      "items": {
+        "$ref": "#/$defs/PublishLog"
+      },
+      "title": "Publish Logs",
+      "type": "array"
+    },
+    "incidents": {
+      "items": {
+        "$ref": "#/$defs/Incident"
+      },
+      "title": "Incidents",
+      "type": "array"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/SupportCase"
+      },
+      "title": "Cases",
+      "type": "array"
+    },
+    "customer_statements": {
+      "items": {
+        "$ref": "#/$defs/CustomerStatement"
+      },
+      "title": "Customer Statements",
+      "type": "array"
+    },
+    "approvals": {
+      "items": {
+        "$ref": "#/$defs/Approval"
+      },
+      "title": "Approvals",
+      "type": "array"
+    },
+    "operations": {
+      "items": {
+        "$ref": "#/$defs/Operation"
+      },
+      "title": "Operations",
+      "type": "array"
+    },
+    "outbox_jobs": {
+      "items": {
+        "$ref": "#/$defs/OutboxJob"
+      },
+      "title": "Outbox Jobs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "clock",
+    "workspaces",
+    "endpoints",
+    "events",
+    "deliveries",
+    "attempts",
+    "configuration_events",
+    "publish_logs",
+    "incidents",
+    "cases",
+    "customer_statements"
+  ],
+  "title": "Snapshot",
+  "type": "object"
+}

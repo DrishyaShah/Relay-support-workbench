@@ -1,0 +1,8 @@
+{"id":"KNOW-01","question":"What does Relay do?","sufficient_article_sets":[["RL-00"]],"purpose":"Product purpose and use case"}
+{"id":"KNOW-02","question":"What is Relay used for?","sufficient_article_sets":[["RL-00"]],"purpose":"Product overview paraphrase"}
+{"id":"KNOW-03","question":"What is a webhook?","sufficient_article_sets":[["RL-00"],["RL-01"]],"purpose":"Plain concept definition"}
+{"id":"KNOW-04","question":"What is an endpoint?","sufficient_article_sets":[["RL-00"],["RL-04"]],"purpose":"Destination concept definition"}
+{"id":"KNOW-05","question":"What is a signing secret used for?","sufficient_article_sets":[["RL-05"]],"purpose":"Signing-secret purpose"}
+{"id":"KNOW-06","question":"Is a routine signing-secret a different kind of secret?","sufficient_article_sets":[["RL-06"]],"purpose":"Resolve misleading terminology"}
+{"id":"KNOW-07","question":"How long does routine signing-secret rotation overlap last?","sufficient_article_sets":[["RL-06"]],"purpose":"Preserve an existing precise product rule"}
+{"id":"KNOW-08","question":"Does Relay automatically retry a delivery that returned 401?","sufficient_article_sets":[["RL-07"]],"purpose":"Preserve attention-state policy evidence"}

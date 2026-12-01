@@ -1,0 +1,179 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "product": {
+      "const": "Relay",
+      "title": "Product",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "publish_status": {
+      "const": 202,
+      "title": "Publish Status",
+      "type": "integer"
+    },
+    "publish_idempotency_seconds": {
+      "exclusiveMinimum": 0,
+      "title": "Publish Idempotency Seconds",
+      "type": "integer"
+    },
+    "signature_tolerance_seconds": {
+      "exclusiveMinimum": 0,
+      "title": "Signature Tolerance Seconds",
+      "type": "integer"
+    },
+    "signature_algorithm": {
+      "const": "HMAC-SHA256",
+      "title": "Signature Algorithm",
+      "type": "string"
+    },
+    "signature_headers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Signature Headers",
+      "type": "array"
+    },
+    "rotation_overlap_seconds": {
+      "exclusiveMinimum": 0,
+      "title": "Rotation Overlap Seconds",
+      "type": "integer"
+    },
+    "delivery_timeout_seconds": {
+      "exclusiveMinimum": 0,
+      "title": "Delivery Timeout Seconds",
+      "type": "integer"
+    },
+    "automatic_attempt_limit": {
+      "exclusiveMinimum": 0,
+      "title": "Automatic Attempt Limit",
+      "type": "integer"
+    },
+    "retry_delays_seconds": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Retry Delays Seconds",
+      "type": "array"
+    },
+    "automatic_window_seconds": {
+      "exclusiveMinimum": 0,
+      "title": "Automatic Window Seconds",
+      "type": "integer"
+    },
+    "retry_after_cap_seconds": {
+      "exclusiveMinimum": 0,
+      "title": "Retry After Cap Seconds",
+      "type": "integer"
+    },
+    "jitter_basis_points": {
+      "maximum": 1000,
+      "minimum": 0,
+      "title": "Jitter Basis Points",
+      "type": "integer"
+    },
+    "jitter_seed": {
+      "title": "Jitter Seed",
+      "type": "string"
+    },
+    "manual_attempt_limit": {
+      "exclusiveMinimum": 0,
+      "title": "Manual Attempt Limit",
+      "type": "integer"
+    },
+    "payload_retention_seconds": {
+      "exclusiveMinimum": 0,
+      "title": "Payload Retention Seconds",
+      "type": "integer"
+    },
+    "log_retention_seconds": {
+      "exclusiveMinimum": 0,
+      "title": "Log Retention Seconds",
+      "type": "integer"
+    },
+    "approval_ttl_seconds": {
+      "exclusiveMinimum": 0,
+      "title": "Approval Ttl Seconds",
+      "type": "integer"
+    },
+    "retryable_http_statuses": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Retryable Http Statuses",
+      "type": "array"
+    },
+    "retryable_server_status_range": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Retryable Server Status Range",
+      "type": "array"
+    },
+    "attention_http_statuses": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Attention Http Statuses",
+      "type": "array"
+    },
+    "redirect_policy": {
+      "const": "do_not_follow",
+      "title": "Redirect Policy",
+      "type": "string"
+    },
+    "rule_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Rule Ids",
+      "type": "array"
+    },
+    "error_codes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Error Codes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "product",
+    "version",
+    "publish_status",
+    "publish_idempotency_seconds",
+    "signature_tolerance_seconds",
+    "signature_algorithm",
+    "signature_headers",
+    "rotation_overlap_seconds",
+    "delivery_timeout_seconds",
+    "automatic_attempt_limit",
+    "retry_delays_seconds",
+    "automatic_window_seconds",
+    "retry_after_cap_seconds",
+    "jitter_basis_points",
+    "jitter_seed",
+    "manual_attempt_limit",
+    "payload_retention_seconds",
+    "log_retention_seconds",
+    "approval_ttl_seconds",
+    "retryable_http_statuses",
+    "retryable_server_status_range",
+    "attention_http_statuses",
+    "redirect_policy",
+    "rule_ids",
+    "error_codes"
+  ],
+  "title": "ProductFacts",
+  "type": "object"
+}

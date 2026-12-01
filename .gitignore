@@ -1,0 +1,36 @@
+# Local settings, TLS files, and generated tool output.
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.crt
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.coverage
+htmlcov/
+.DS_Store
+
+# Personal notes and prototype history. Relay loads the knowledge articles at runtime.
+*.md
+!/README.md
+!/relay/knowledge/**/*.md
+/archive/
+
+# Generated indexes, evaluation outputs, and browser traces.
+evaluations/results/
+evaluations/relay-knowledge-retrieval.json
+relay/validation-report.json
+data/model-cache/
+data/relay/
+frontend/node_modules/
+frontend/.next/
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+frontend/.relay-browser/
+frontend/playwright-report/
+frontend/test-results/

@@ -1,0 +1,78 @@
+{
+  "$defs": {
+    "ReceiverTruth": {
+      "additionalProperties": false,
+      "properties": {
+        "endpoint_id": {
+          "title": "Endpoint Id",
+          "type": "string"
+        },
+        "accepted_key_version_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Accepted Key Version Ids",
+          "type": "array"
+        },
+        "body_handling": {
+          "default": "raw",
+          "enum": [
+            "raw",
+            "reserialized"
+          ],
+          "title": "Body Handling",
+          "type": "string"
+        },
+        "clock_skew_seconds": {
+          "default": 0,
+          "title": "Clock Skew Seconds",
+          "type": "integer"
+        },
+        "behavior": {
+          "default": "normal",
+          "enum": [
+            "normal",
+            "throttle",
+            "timeout_after_processing",
+            "server_error"
+          ],
+          "title": "Behavior",
+          "type": "string"
+        },
+        "processed_event_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Processed Event Counts",
+          "type": "object"
+        }
+      },
+      "required": [
+        "endpoint_id",
+        "accepted_key_version_ids"
+      ],
+      "title": "ReceiverTruth",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "snapshot_id": {
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "receiver_states": {
+      "items": {
+        "$ref": "#/$defs/ReceiverTruth"
+      },
+      "title": "Receiver States",
+      "type": "array"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "receiver_states"
+  ],
+  "title": "Oracle",
+  "type": "object"
+}

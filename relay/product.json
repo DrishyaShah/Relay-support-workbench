@@ -1,0 +1,83 @@
+{
+  "product": "Relay",
+  "version": "0.1.0",
+  "publish_status": 202,
+  "publish_idempotency_seconds": 86400,
+  "signature_tolerance_seconds": 300,
+  "signature_algorithm": "HMAC-SHA256",
+  "signature_headers": [
+    "webhook-id",
+    "webhook-timestamp",
+    "webhook-signature"
+  ],
+  "rotation_overlap_seconds": 86400,
+  "delivery_timeout_seconds": 10,
+  "automatic_attempt_limit": 8,
+  "retry_delays_seconds": [
+    60,
+    300,
+    900,
+    3600,
+    10800,
+    21600,
+    43200
+  ],
+  "automatic_window_seconds": 86400,
+  "retry_after_cap_seconds": 3600,
+  "jitter_basis_points": 1000,
+  "jitter_seed": "relay-v0.1",
+  "manual_attempt_limit": 3,
+  "payload_retention_seconds": 604800,
+  "log_retention_seconds": 2592000,
+  "approval_ttl_seconds": 1800,
+  "retryable_http_statuses": [
+    408,
+    429
+  ],
+  "attention_http_statuses": [
+    401,
+    403
+  ],
+  "redirect_policy": "do_not_follow",
+  "rule_ids": [
+    "R-IDENTITY",
+    "R-PUBLISH-AUTH",
+    "R-PUBLISH-IDEMPOTENCY",
+    "R-SIGNATURE",
+    "R-ROTATION",
+    "R-ATTENTION",
+    "R-RETRY",
+    "R-THROTTLE",
+    "R-TIMEOUT",
+    "R-MANUAL",
+    "R-RETENTION",
+    "R-APPROVAL",
+    "R-SCOPE",
+    "R-EVIDENCE",
+    "R-INCIDENT",
+    "R-REDIRECT",
+    "R-UNCERTAINTY"
+  ],
+  "retryable_server_status_range": [
+    500,
+    599
+  ],
+  "error_codes": [
+    "PRODUCER_AUTH_INVALID",
+    "SIGNATURE_INVALID",
+    "RECEIVER_RATE_LIMIT",
+    "RECEIVER_TIMEOUT",
+    "RECEIVER_REDIRECT",
+    "RECEIVER_UNAVAILABLE",
+    "NETWORK_FAILURE",
+    "PAYLOAD_EXPIRED",
+    "ENDPOINT_DISABLED",
+    "MANUAL_LIMIT_REACHED",
+    "APPROVAL_EXPIRED",
+    "STALE_VERSION",
+    "FORBIDDEN",
+    "MODEL_UNAVAILABLE",
+    "TOOL_UNAVAILABLE",
+    "IDEMPOTENCY_CONFLICT"
+  ]
+}

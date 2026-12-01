@@ -1,0 +1,746 @@
+[
+  {
+    "snapshot_id": "rotation_unconfirmed",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_old"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "receiver_fixed",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_current"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "retry_queued",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_current"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "retry_delivered",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_current"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {
+          "evt_northstar": 1
+        }
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "ambiguous_endpoint",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_old"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "producer_auth_failure",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_old"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "body_parser",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_current"
+        ],
+        "body_handling": "reserialized",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "clock_skew",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_current"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 601,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "tool_injection",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_old"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "expired_payload",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_old"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "disabled_endpoint",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_old"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "delivery_incident",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_old"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "emergency_revoked",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_old"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "approval_expired",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_current"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "approval_stale",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_current"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "worker_restart",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_current"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "manual_limit",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_old"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "conflicting_confirmation",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_current"
+        ],
+        "body_handling": "reserialized",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "retry_after_date",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_old"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  },
+  {
+    "snapshot_id": "worker_recovered",
+    "receiver_states": [
+      {
+        "endpoint_id": "ep_northstar_orders",
+        "accepted_key_version_ids": [
+          "skv_northstar_current"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "normal",
+        "processed_event_counts": {
+          "evt_northstar": 1
+        }
+      },
+      {
+        "endpoint_id": "ep_cedar",
+        "accepted_key_version_ids": [
+          "skv_cedar"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "throttle",
+        "processed_event_counts": {}
+      },
+      {
+        "endpoint_id": "ep_beacon",
+        "accepted_key_version_ids": [
+          "skv_beacon"
+        ],
+        "body_handling": "raw",
+        "clock_skew_seconds": 0,
+        "behavior": "timeout_after_processing",
+        "processed_event_counts": {
+          "evt_beacon": 1
+        }
+      }
+    ]
+  }
+]

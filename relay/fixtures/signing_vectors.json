@@ -1,0 +1,21 @@
+{
+  "purpose": "PUBLIC_TEST_VECTOR_ONLY",
+  "not_for_production": true,
+  "event_id": "evt_signing_demo",
+  "signed_at": "2026-01-15T10:15:00Z",
+  "unix_timestamp": 1768472100,
+  "payload_utf8": "{\"event_id\":\"evt_signing_demo\",\"event_type\":\"order.paid\",\"occurred_at\":\"2026-01-15T10:00:00Z\",\"schema_version\":\"1\",\"data\":{\"order_id\":\"order_demo\",\"note\":\"café\"}}",
+  "synthetic_secrets": {
+    "old": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "current": "whsec_ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8="
+  },
+  "expected_signatures": {
+    "old": "v1,kZWq4Xgizaw2gx+AktrKu7eVDj417U6yTafyHcg4Xbw=",
+    "current": "v1,IxROSEsx3/8GwXErdWUxjUWB4u2Qw0+NbD2PiGtCi3g="
+  },
+  "headers": {
+    "webhook-id": "evt_signing_demo",
+    "webhook-timestamp": "1768472100",
+    "webhook-signature": "v1,IxROSEsx3/8GwXErdWUxjUWB4u2Qw0+NbD2PiGtCi3g= v1,kZWq4Xgizaw2gx+AktrKu7eVDj417U6yTafyHcg4Xbw="
+  }
+}
