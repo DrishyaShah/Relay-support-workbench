@@ -4,7 +4,7 @@
 
 I built Relay to take a support case from the first question to staff investigation. A customer gets a cited answer and chooses which turns to share. A staff engineer can then inspect recorded delivery evidence. The product docs and delivery records are synthetic so the workflow is reproducible.
 
-[Workflow](#what-works) · [Architecture](#how-it-works) · [Evaluation results](#what-changed-after-testing)
+[Workflow](#what-works) · [Architecture](#how-it-works) · [Testing](#how-i-tested) · [Results](#what-changed-after-testing)
 
 ## What works
 
@@ -30,19 +30,23 @@ flowchart LR
 - **Isolate changes in evals.** Fixed-evidence runs give both models the same passages and resolved question. Full-pipeline runs include the normal rewrite and retrieval steps. Offline review grades saved answers without adding a review call to live chat.
 - **Bound model traffic.** PostgreSQL-backed counters enforce visitor and shared provider limits. Query rewrites and retries count as outbound attempts, and staff evals get a separate allowance within the shared limit.
 
+## How I tested
+
+- **Diagnosis.** I ran the same four synthetic delivery cases before and after the change using the same Groq model (`openai/gpt-oss-20b`). Automated checks validated response structure and citations. Offline review checked whether the diagnosis and suggested steps followed from the evidence. The comparison counts answers flagged for revision and sums provider-reported tokens across those four cases. [Baseline](frontend/app/evaluations/release-baseline.json) · [Rerun](frontend/app/evaluations/release-report.json)
+- **First answer.** I used Playwright to ask the same question on a fresh local start before and after moving MiniLM loading. I measured time to the first cited answer and API readiness separately. The figures come from one local comparison.
+- **Chat pipeline.** A separate evaluation ran through query rewriting, retrieval, and answer generation. Provider rate limits left two baseline cases incomplete. [Chat comparison](frontend/app/evaluations/chat-examples.json)
+
 ## What changed after testing
 
 ### Diagnosis guidance
 
 In a timeout case, the recorded evidence showed that Relay received no acknowledgement. The model still suggested that a missing receiver log proved the event never ran. The automated checks accepted the structure and citations. Offline review caught the unsupported conclusion.
 
-I changed the suggested-check step for the supported failure types. FastAPI already supplied the observed delivery facts and policy. It now also supplies the required checks and their citations, and the model can select at most one additional approved check. Across four repeated fixture cases, answers needing revision went from **4 to 0**, and provider-reported token use fell from **8,388 to 3,657**. [Baseline](frontend/app/evaluations/release-baseline.json) · [Rerun](frontend/app/evaluations/release-report.json)
+I changed the suggested-check step for the supported failure types. FastAPI already supplied the observed delivery facts and policy. It now also supplies the required checks and their citations, and the model can select at most one additional approved check. Across four repeated fixture cases, answers needing revision went from **4 to 0**, and provider-reported token use fell from **8,388 to 3,657**.
 
 ### First-answer latency
 
 Playwright timing showed that loading MiniLM delayed the first answer. I moved that load into startup and reran the same question locally. Time to the first cited answer went from **9.28 s to 1.27 s**. API readiness took **0.94 s to 8.00 s**, so more of that wait moved to startup.
-
-The diagnosis comparison covers four synthetic cases, and the latency figures come from one local comparison. Separately, the recorded full-pipeline chat run shows two incomplete baseline cases caused by provider rate limits. [Chat comparison](frontend/app/evaluations/chat-examples.json)
 
 ## Run locally
 
