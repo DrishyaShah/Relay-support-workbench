@@ -4,18 +4,14 @@
 
 I built Relay to take a support case from the first question to staff investigation. A customer gets a cited answer and chooses which turns to share. A staff engineer can then inspect recorded delivery evidence. The product docs and delivery records are synthetic so the workflow is reproducible.
 
-[Inspect a diagnosis result](frontend/app/evaluations/release-report.json) · [Compare recorded model runs](frontend/app/evaluations/chat-examples.json)
+[Workflow](#what-works) · [Architecture](#how-it-works) · [Evaluation results](#what-changed-after-testing)
 
-## What changed after testing
+## What works
 
-| Experiment | Result |
-| --- | --- |
-| **Delivery diagnosis** | Across four repeated fixture cases, answers needing revision went from **4 to 0**, and provider-reported tokens went from **8,388 to 3,657**. [Baseline](frontend/app/evaluations/release-baseline.json) · [Rerun](frontend/app/evaluations/release-report.json) |
-| **First-answer latency** | A local Playwright comparison measured **9.28 s → 1.27 s** to the first cited answer after moving MiniLM loading to startup. API readiness took **0.94 s → 8.00 s**. |
-
-One timeout answer passed its automated checks while treating missing receiver logs as proof that the event never ran. Offline review caught the contradiction. I changed diagnosis so the server supplies the recorded facts, required checks, and citations. For supported failure types, the model can select one additional approved check.
-
-These results come from small synthetic evals and a local browser benchmark. The dashboard also shows the provider rate limits that left two baseline cases incomplete in the recorded full-pipeline run.
+1. **Customer chat.** Ask a question about Relay’s webhook behavior, follow up in context, and open the documentation behind a cited answer.
+2. **Support handoff.** Preview and share selected chat turns. A signed-in staff member can open the resulting case and review exactly what was shared.
+3. **Delivery investigation.** In the seeded cases, staff can inspect the latest attempt, HTTP status, and retry schedule. The diagnosis explains Relay’s policy, states what remains unknown, and suggests checks for the receiver team.
+4. **Evaluation.** Compare model runs side by side, inspect their sources, and see where answers or reviews failed. The recorded runs are in the [evaluation data](frontend/app/evaluations/chat-examples.json).
 
 ## How it works
 
@@ -30,9 +26,23 @@ flowchart LR
 ```
 
 - **Retrieve and cite.** MiniLM finds passages by meaning, and SQLite BM25 finds them by keyword. Reciprocal rank fusion combines their rankings. Follow-ups use recent context to form a standalone search query, and the server checks that each citation refers to a passage supplied for that answer.
-- **Hand off with consent.** The customer previews and selects which turns to share. FastAPI stores that selection for signed-in staff. The demo inspector uses separately seeded, workspace-scoped deliveries for HTTP `401`, `429`, and timeouts.
+- **Scope access to each case.** FastAPI enforces visitor and staff access separately. The demo inspector scopes delivery lookups to the seeded case’s workspace. The fixtures cover HTTP `401`, `429`, and timeouts.
 - **Isolate changes in evals.** Fixed-evidence runs give both models the same passages and resolved question. Full-pipeline runs include the normal rewrite and retrieval steps. Offline review grades saved answers without adding a review call to live chat.
 - **Bound model traffic.** PostgreSQL-backed counters enforce visitor and shared provider limits. Query rewrites and retries count as outbound attempts, and staff evals get a separate allowance within the shared limit.
+
+## What changed after testing
+
+### Diagnosis guidance
+
+In a timeout case, the recorded evidence showed that Relay received no acknowledgement. The model still suggested that a missing receiver log proved the event never ran. The automated checks accepted the structure and citations. Offline review caught the unsupported conclusion.
+
+I changed the suggested-check step for the supported failure types. FastAPI already supplied the observed delivery facts and policy. It now also supplies the required checks and their citations, and the model can select at most one additional approved check. Across four repeated fixture cases, answers needing revision went from **4 to 0**, and provider-reported token use fell from **8,388 to 3,657**. [Baseline](frontend/app/evaluations/release-baseline.json) · [Rerun](frontend/app/evaluations/release-report.json)
+
+### First-answer latency
+
+Playwright timing showed that loading MiniLM delayed the first answer. I moved that load into startup and reran the same question locally. Time to the first cited answer went from **9.28 s to 1.27 s**. API readiness took **0.94 s to 8.00 s**, so more of that wait moved to startup.
+
+The diagnosis comparison covers four synthetic cases, and the latency figures come from one local comparison. Separately, the recorded full-pipeline chat run shows two incomplete baseline cases caused by provider rate limits. [Chat comparison](frontend/app/evaluations/chat-examples.json)
 
 ## Run locally
 
