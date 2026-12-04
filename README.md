@@ -1,20 +1,21 @@
 # Relay Support Workbench
 
-**A cited documentation assistant and staff workbench for webhook support.**
+**An evidence-grounded AI support assistant and staff workbench for a fictional webhook delivery service.**
 
-A customer asks why a webhook stopped arriving. Relay answers from its product docs, or helps the customer share the relevant chat turn with support. A staff engineer can open the case, inspect a seeded delivery, and see what the evidence supports before replying.
+I built Relay to take a support case from the first question to staff investigation. A customer gets a cited answer and chooses which turns to share. A staff engineer can then inspect recorded delivery evidence. The product docs and delivery records are synthetic so the workflow is reproducible.
 
-The project uses a fictional webhook product and synthetic delivery records. The chat, staff sign-in, support handoff, and evaluation tools run end to end.
+[Inspect a diagnosis result](frontend/app/evaluations/release-report.json) · [Compare recorded model runs](frontend/app/evaluations/chat-examples.json)
 
-## Try the demo
+## What changed after testing
 
-| Open | Try |
+| Experiment | Result |
 | --- | --- |
-| [Customer workspace](http://127.0.0.1:3000/) | Ask **“How long does routine signing-secret rotation overlap last?”** Then ask **“What about emergency revocation?”**, open a citation, and share only the follow-up with support. |
-| [Staff workbench](http://127.0.0.1:3000/support) | Sign in, confirm exactly what the customer shared, then open the seeded **Northstar** case and inspect `del_northstar`, an outbound HTTP `401`. |
-| [Evaluation dashboard](http://127.0.0.1:3000/evaluations) | Compare recorded model runs on routing, evidence coverage, grounding, latency, and tokens. Open a case to inspect both answers and their sources. |
+| **Delivery diagnosis** | Across four repeated fixture cases, answers needing revision went from **4 to 0**, and provider-reported tokens went from **8,388 to 3,657**. [Baseline](frontend/app/evaluations/release-baseline.json) · [Rerun](frontend/app/evaluations/release-report.json) |
+| **First-answer latency** | A local Playwright comparison measured **9.28 s → 1.27 s** to the first cited answer after moving MiniLM loading to startup. API readiness took **0.94 s → 8.00 s**. |
 
-The customer handoff shares a transcript. The three seeded cases separately demonstrate the delivery inspector with Northstar (`401`), Cedar (`429`), and Beacon (timeout).
+One timeout answer passed its automated checks while treating missing receiver logs as proof that the event never ran. Offline review caught the contradiction. I changed diagnosis so the server supplies the recorded facts, required checks, and citations. For supported failure types, the model can select one additional approved check.
+
+These results come from small synthetic evals and a local browser benchmark. The dashboard also shows the provider rate limits that left two baseline cases incomplete in the recorded full-pipeline run.
 
 ## How it works
 
@@ -28,20 +29,10 @@ flowchart LR
     A --> G["Groq or OpenAI"]
 ```
 
-- **Cited chat.** MiniLM ranks passages by meaning, and SQLite BM25 ranks them by keyword match. Reciprocal rank fusion combines the two ranked lists. Follow-up questions use recent context to form a standalone search query. The answer can cite only passages the run received.
-- **Selective handoff.** The customer previews the turns they share. The API saves that selection, and a separate staff session is required to open the case. Delivery access in the demo is scoped to the case’s fixture workspace.
-- **Evidence-led diagnosis.** Relay reads the HTTP result and retry schedule from the delivery record. For common failures, it supplies required checks from approved docs and lets the model select one additional approved check.
-- **Repeatable experiments.** Staff can compare models on the same versioned cases. **Fixed evidence** supplies the same passages to both models. **Full pipeline** includes regular query rewriting and retrieval. Offline review grades the captured answer without adding a review call to live chat.
-
-## What the evaluations found
-
-| Experiment | Observed result |
-| --- | --- |
-| Delivery diagnosis | Across four repeated cases, answers needing revision fell from **4 to 0**, and provider-reported tokens fell from **8,388 to 3,657**. The timeout case now preserves uncertainty when receiver logs have no matching record. |
-| Chat model comparison | Both models routed **3 of 3** fixed-evidence cases correctly and passed grounding review on **2 of 2** answerable cases. Two baseline requests in the recorded full-pipeline run hit provider rate limits and are shown as incomplete. |
-| MiniLM startup warmup | In one local Playwright comparison, the first cited answer went from **9.28 s** to **1.27 s**. API readiness went from **0.94 s** to **8.00 s** because the encoder loaded during startup. |
-
-The runs use synthetic cases and small samples. See the [diagnosis baseline](frontend/app/evaluations/release-baseline.json), [diagnosis rerun](frontend/app/evaluations/release-report.json), and [recorded chat comparisons](frontend/app/evaluations/chat-examples.json).
+- **Retrieve and cite.** MiniLM finds passages by meaning, and SQLite BM25 finds them by keyword. Reciprocal rank fusion combines their rankings. Follow-ups use recent context to form a standalone search query, and the server checks that each citation refers to a passage supplied for that answer.
+- **Hand off with consent.** The customer previews and selects which turns to share. FastAPI stores that selection for signed-in staff. The demo inspector uses separately seeded, workspace-scoped deliveries for HTTP `401`, `429`, and timeouts.
+- **Isolate changes in evals.** Fixed-evidence runs give both models the same passages and resolved question. Full-pipeline runs include the normal rewrite and retrieval steps. Offline review grades saved answers without adding a review call to live chat.
+- **Bound model traffic.** PostgreSQL-backed counters enforce visitor and shared provider limits. Query rewrites and retries count as outbound attempts, and staff evals get a separate allowance within the shared limit.
 
 ## Run locally
 
@@ -77,7 +68,13 @@ npm ci
 npm run dev
 ```
 
-Open [Relay](http://127.0.0.1:3000). Next.js forwards `/api` requests to FastAPI on port 8000. [Backend health](http://127.0.0.1:8000/api/health) shows database, index, and model configuration. Set `RELAY_WARM_RETRIEVAL=true` in the backend environment to load the encoder during startup.
+With both servers running, open `http://127.0.0.1:3000` and follow the walkthrough below. Next.js forwards `/api` requests to FastAPI on port 8000. The local backend health endpoint at `http://127.0.0.1:8000/api/health` shows database, index, and model configuration. Set `RELAY_WARM_RETRIEVAL=true` in the backend environment to load the encoder during startup.
+
+### Walk through a support case
+
+1. In the customer workspace at `/`, ask **“How long does routine signing-secret rotation overlap last?”** Follow up with **“What about emergency revocation?”**, inspect a citation, and share just the follow-up.
+2. In the staff workbench at `/support`, sign in and confirm that the case contains the selected turn. Then open the seeded **Northstar** case and inspect delivery `del_northstar`, which returned HTTP `401`.
+3. In the evaluation dashboard at `/evaluations`, compare the original and revised timeout diagnoses, then open an individual model comparison to inspect its answer and sources.
 
 ## Verify the project
 
